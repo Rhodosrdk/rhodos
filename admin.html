@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Rhodos Grill — Admin</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='28'%3E%E2%9A%99%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+  /* ─────────────────────────────────────────────────
+     RESET + TOKENS
+     ───────────────────────────────────────────────── */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0f0f10;
+    --panel:#18181a;
+    --panel-2:#1f1f22;
+    --border:#2a2a2e;
+    --text:#ececec;
+    --text-dim:#a0a0a6;
+    --accent:#556b2f;
+    --accent-2:#6b8a3a;
+    --danger:#c04a3e;
+    --warn:#d4a23a;
+    --ok:#4a9d5f;
+    --radius:8px;
+    --shadow:0 4px 20px rgba(0,0,0,.35);
+    --font:"Inter","Work Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  html,body{height:100%}
+  body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--text);
+    font-size:14px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ─────────────────────────────────────────────────
+     VIEWS
+     ───────────────────────────────────────────────── */
+  .view{display:none}
+  .view.active{display:block}
+
+  /* ─────────────────────────────────────────────────
+     LOGIN
+     ───────────────────────────────────────────────── */
+  #login-view.active{
+    display:flex;min-height:100vh;align-items:center;justify-content:center;
+    padding:2rem;
+    background:radial-gradient(ellipse at top,#1c1c1f 0%,#0f0f10 65%);
+  }
+  .login-card{
+    width:100%;max-width:380px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:2.5rem 2rem;
+    box-shadow:var(--shadow);
+  }
+  .login-card h1{
+    font-size:1.5rem;font-weight:600;margin-bottom:.25rem;
+  }
+  .login-card .sub{color:var(--text-dim);margin-bottom:2rem;font-size:.9rem}
+  .login-card form{display:flex;flex-direction:column;gap:1rem}
+  .login-card input{
+    padding:.75rem 1rem;font-size:.95rem;
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    color:var(--text);
+    font-family:inherit;
+  }
+  .login-card input:focus{outline:none;border-color:var(--accent)}
+  .login-card button{
+    padding:.8rem;font-size:.95rem;font-weight:600;
+    background:var(--accent);color:#fff;border:none;
+    border-radius:var(--radius);cursor:pointer;
+    transition:background .15s;
+  }
+  .login-card button:hover{background:var(--accent-2)}
+  .login-card button:disabled{opacity:.5;cursor:not-allowed}
+  #login-error{
+    color:var(--danger);font-size:.85rem;margin-top:.25rem;
+    min-height:1.2em;
+  }
+
+  /* ─────────────────────────────────────────────────
+     DASHBOARD LAYOUT
+     ───────────────────────────────────────────────── */
+  #dashboard-view.active{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+
+  aside.sidebar{
+    background:var(--panel);
+    border-right:1px solid var(--border);
+    padding:1.5rem 1rem;
+    display:flex;flex-direction:column;
+    position:sticky;top:0;height:100vh;
+  }
+  aside.sidebar .brand{
+    font-size:1rem;font-weight:700;margin-bottom:.25rem;
+    letter-spacing:.5px;
+  }
+  aside.sidebar .brand-sub{color:var(--text-dim);font-size:.75rem;margin-bottom:1.75rem}
+  aside.sidebar nav{display:flex;flex-direction:column;gap:.15rem;flex:1}
+  aside.sidebar nav button{
+    text-align:left;padding:.6rem .75rem;
+    background:transparent;border:none;color:var(--text-dim);
+    cursor:pointer;border-radius:var(--radius);
+    font-family:inherit;font-size:.9rem;
+    transition:all .15s;
+  }
+  aside.sidebar nav button:hover{background:var(--panel-2);color:var(--text)}
+  aside.sidebar nav button.active{
+    background:var(--accent);color:#fff;font-weight:500;
+  }
+  aside.sidebar .logout{
+    margin-top:auto;
+    padding:.6rem .75rem;
+    background:transparent;border:1px solid var(--border);
+    color:var(--text-dim);
+    border-radius:var(--radius);cursor:pointer;
+    font-family:inherit;font-size:.85rem;
+    transition:all .15s;
+  }
+  aside.sidebar .logout:hover{border-color:var(--danger);color:var(--danger)}
+
+  main.content{
+    padding:2rem 2.5rem;
+    overflow-y:auto;
+    max-width:100%;
+  }
+  main.content h2{
+    font-size:1.5rem;font-weight:600;margin-bottom:.5rem;
+  }
+  main.content .panel-desc{
+    color:var(--text-dim);margin-bottom:1.5rem;font-size:.9rem;max-width:60ch;
+  }
+  .panel{display:none}
+  .panel.active{display:block}
+
+  /* ─────────────────────────────────────────────────
+     FORMS, TABLES, CARDS
+     ───────────────────────────────────────────────── */
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:1.25rem;
+    margin-bottom:1rem;
+  }
+  .card-header{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:1rem;gap:1rem;flex-wrap:wrap;
+  }
+  .card-header h3{font-size:1rem;font-weight:600}
+  .card-header .actions{display:flex;gap:.5rem}
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="url"],
+  input[type="color"],
+  select,
+  textarea{
+    width:100%;
+    padding:.55rem .75rem;font-size:.9rem;
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    color:var(--text);
+    font-family:inherit;
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  textarea{resize:vertical;min-height:70px;line-height:1.5}
+  input[type="color"]{padding:2px;height:38px;cursor:pointer}
+  label{
+    display:block;font-size:.8rem;color:var(--text-dim);
+    margin-bottom:.3rem;font-weight:500;
+  }
+  .row{display:flex;gap:1rem;margin-bottom:1rem}
+  .row > *{flex:1}
+  .row.tight{gap:.5rem}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  @media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:.4rem;
+    padding:.5rem .9rem;font-size:.85rem;font-weight:500;
+    background:var(--panel-2);border:1px solid var(--border);
+    color:var(--text);border-radius:var(--radius);
+    cursor:pointer;font-family:inherit;
+    transition:all .15s;
+  }
+  .btn:hover{background:var(--border);border-color:var(--text-dim)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+  .btn.danger{color:var(--danger);border-color:rgba(192,74,62,.3)}
+  .btn.danger:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+  .btn.sm{padding:.3rem .6rem;font-size:.75rem}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+
+  /* Item list */
+  .item{
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:var(--radius);padding:1rem;margin-bottom:.75rem;
+  }
+  .item-header{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:1rem;margin-bottom:.5rem;
+  }
+  .item-key{
+    font-family:"SF Mono","Menlo",monospace;
+    font-size:.75rem;color:var(--text-dim);
+    background:var(--bg);padding:.15rem .45rem;border-radius:4px;
+  }
+  .item-label{font-weight:500;font-size:.95rem}
+  .item-actions{display:flex;gap:.4rem}
+
+  /* Toggle switch */
+  .switch{position:relative;display:inline-block;width:40px;height:22px;cursor:pointer}
+  .switch input{opacity:0;width:0;height:0}
+  .switch .slider{
+    position:absolute;inset:0;background:var(--border);
+    border-radius:22px;transition:.15s;
+  }
+  .switch .slider::before{
+    content:"";position:absolute;width:16px;height:16px;
+    left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s;
+  }
+  .switch input:checked + .slider{background:var(--accent)}
+  .switch input:checked + .slider::before{transform:translateX(18px)}
+
+  /* Image grid */
+  .img-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+    gap:1rem;
+  }
+  .img-card{
+    background:var(--panel-2);border:1px solid var(--border);
+    border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .img-thumb{
+    aspect-ratio:16/10;background:#000;display:flex;
+    align-items:center;justify-content:center;
+    color:var(--text-dim);font-size:.75rem;
+    overflow:hidden;
+  }
+  .img-thumb img,.img-thumb video{width:100%;height:100%;object-fit:cover}
+  .img-body{padding:.75rem;flex:1;display:flex;flex-direction:column;gap:.4rem}
+  .img-body .label{font-size:.8rem;font-weight:500;margin:0}
+  .img-body .key{font-family:"SF Mono",monospace;font-size:.7rem;color:var(--text-dim)}
+
+  /* Toast */
+  #toast{
+    position:fixed;bottom:1.5rem;right:1.5rem;z-index:100;
+    display:flex;flex-direction:column;gap:.5rem;
+    pointer-events:none;
+  }
+  .toast{
+    padding:.75rem 1.15rem;border-radius:var(--radius);
+    background:var(--panel);border:1px solid var(--border);
+    box-shadow:var(--shadow);font-size:.85rem;
+    min-width:220px;max-width:380px;
+    opacity:0;transform:translateY(10px);
+    transition:all .25s;
+  }
+  .toast.show{opacity:1;transform:translateY(0)}
+  .toast.ok{border-left:3px solid var(--ok)}
+  .toast.err{border-left:3px solid var(--danger)}
+  .toast.info{border-left:3px solid var(--warn)}
+
+  /* Loading / empty */
+  .loading{color:var(--text-dim);padding:2rem;text-align:center;font-size:.9rem}
+  .empty{color:var(--text-dim);padding:1.5rem;text-align:center;font-size:.85rem;border:1px dashed var(--border);border-radius:var(--radius)}
+
+  /* Group header */
+  .group-title{
+    font-size:.75rem;text-transform:uppercase;letter-spacing:1px;
+    color:var(--text-dim);margin:1.5rem 0 .75rem;font-weight:600;
+  }
+  .group-title:first-child{margin-top:0}
+
+  /* Menu item sub-list */
+  .menu-items-list{margin-top:.75rem;padding-left:1rem;border-left:2px solid var(--border)}
+  .menu-item-row{
+    display:grid;
+    grid-template-columns:1fr 90px 120px 60px;
+    gap:.5rem;align-items:center;
+    padding:.4rem 0;
+  }
+  .menu-item-row input{font-size:.85rem;padding:.4rem .55rem}
+  @media(max-width:700px){
+    .menu-item-row{grid-template-columns:1fr;gap:.25rem}
+  }
+
+  /* Mobile responsive */
+  @media(max-width:800px){
+    #dashboard-view.active{grid-template-columns:1fr}
+    aside.sidebar{position:relative;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.25rem;padding:1rem}
+    aside.sidebar .brand,aside.sidebar .brand-sub{width:100%}
+    aside.sidebar nav{flex-direction:row;flex-wrap:wrap;flex:initial}
+    aside.sidebar .logout{margin-left:auto;margin-top:0}
+    main.content{padding:1.25rem}
+  }
+
+  /* Config warning */
+  .config-warning{
+    background:var(--warn);color:#000;padding:.75rem 1rem;
+    font-size:.85rem;text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ LOGIN VIEW ══════════════════════════════ -->
+<div id="login-view" class="view active">
+  <div class="login-card">
+    <h1>Rhodos Admin</h1>
+    <p class="sub">Bitte melde dich an, um Inhalte zu bearbeiten.</p>
+    <form id="login-form" autocomplete="on">
+      <div>
+        <label for="login-email">E-Mail</label>
+        <input type="email" id="login-email" autocomplete="email" required>
+      </div>
+      <div>
+        <label for="login-password">Passwort</label>
+        <input type="password" id="login-password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" id="login-btn">Anmelden</button>
+      <div id="login-error"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ DASHBOARD VIEW ══════════════════════════ -->
+<div id="dashboard-view" class="view">
+  <aside class="sidebar">
+    <div class="brand">Rhodos Admin</div>
+    <div class="brand-sub" id="admin-email">—</div>
+    <nav>
+      <button data-tab="content" class="active">📝 Inhalte</button>
+      <button data-tab="design">🎨 Design</button>
+      <button data-tab="images">🖼️ Bilder &amp; Medien</button>
+      <button data-tab="sections">👁️ Sektionen</button>
+      <button data-tab="menu">🍽️ Speisekarte</button>
+      <button data-tab="allergens">⚠️ Allergene</button>
+    </nav>
+    <button class="logout" id="logout-btn">Abmelden</button>
+  </aside>
+
+  <main class="content">
+
+    <!-- ─── INHALTE ─── -->
+    <section class="panel active" id="panel-content">
+      <h2>Inhalte</h2>
+      <p class="panel-desc">Alle Texte der Website (Hero, Über uns, Öffnungszeiten, Kontakt, Footer &hellip;). Änderungen werden sofort nach dem Speichern auf der Live-Seite angezeigt.</p>
+      <div id="content-list" class="loading">Lade Inhalte…</div>
+    </section>
+
+    <!-- ─── DESIGN ─── -->
+    <section class="panel" id="panel-design">
+      <h2>Design</h2>
+      <p class="panel-desc">Farben, Schriftgrößen und weitere Design-Einstellungen. Farben werden als Hex-Code eingegeben (z.B. <code>#556b2f</code>).</p>
+      <div id="design-list" class="loading">Lade Einstellungen…</div>
+    </section>
+
+    <!-- ─── BILDER ─── -->
+    <section class="panel" id="panel-images">
+      <h2>Bilder &amp; Medien</h2>
+      <p class="panel-desc">Hochgeladene Bilder und Videos für die Website. Pro Bild-Slot (z.B. Hero-Hintergrund) gibt es einen festen Schlüssel.</p>
+      <div class="card">
+        <div class="card-header">
+          <h3>Neues Medium hochladen</h3>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="img-key">Schlüssel (key)</label>
+            <input type="text" id="img-key" placeholder="z.B. hero_background, gallery_1, team_1_avatar">
+          </div>
+          <div>
+            <label for="img-label">Bezeichnung</label>
+            <input type="text" id="img-label" placeholder="Menschenlesbarer Name, z.B. Hero-Hintergrund">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="img-alt">Alt-Text (SEO + Barrierefreiheit)</label>
+            <input type="text" id="img-alt" placeholder="z.B. Geschmorter Gyros-Teller mit Pita">
+          </div>
+          <div>
+            <label for="img-group">Gruppe (optional)</label>
+            <input type="text" id="img-group" placeholder="z.B. gallery, team, hero">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="img-file">Datei wählen (max 50 MB)</label>
+            <input type="file" id="img-file" accept="image/*,video/*">
+          </div>
+          <div style="max-width:200px;display:flex;align-items:flex-end">
+            <button class="btn primary" id="img-upload-btn" style="width:100%">Hochladen &amp; speichern</button>
+          </div>
+        </div>
+        <div id="img-upload-status" style="color:var(--text-dim);font-size:.8rem;margin-top:.5rem"></div>
+      </div>
+      <h3 style="margin:1.5rem 0 1rem">Vorhandene Medien</h3>
+      <div id="images-list" class="loading">Lade Bilder…</div>
+    </section>
+
+    <!-- ─── SEKTIONEN ─── -->
+    <section class="panel" id="panel-sections">
+      <h2>Sektionen</h2>
+      <p class="panel-desc">Einzelne Seitenbereiche (Einblicke-Galerie, Team, Bewertungen, …) temporär ausblenden oder wieder einblenden, ohne etwas aus der Datenbank zu löschen.</p>
+      <div id="sections-list" class="loading">Lade Sektionen…</div>
+    </section>
+
+    <!-- ─── SPEISEKARTE ─── -->
+    <section class="panel" id="panel-menu">
+      <h2>Speisekarte</h2>
+      <p class="panel-desc">Kategorien (Gyros, Fleisch, Salate &hellip;) und die dazugehörigen Gerichte. Ein Gericht kann <em>einen</em> Preis haben, oder <em>mehrere</em> Varianten (z.B. klein/groß) als JSON.</p>
+      <div class="card">
+        <div class="card-header">
+          <h3>Neue Kategorie anlegen</h3>
+        </div>
+        <div class="grid-3">
+          <div>
+            <label for="cat-slug">Slug (für URL/Tab, keine Umlaute)</label>
+            <input type="text" id="cat-slug" placeholder="z.B. fisch">
+          </div>
+          <div>
+            <label for="cat-name">Anzeigename</label>
+            <input type="text" id="cat-name" placeholder="z.B. Fisch &amp; Meeresfrüchte">
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="btn primary" id="cat-add-btn" style="width:100%">Kategorie hinzufügen</button>
+          </div>
+        </div>
+      </div>
+      <div id="menu-list" class="loading">Lade Speisekarte…</div>
+    </section>
+
+    <!-- ─── ALLERGENE ─── -->
+    <section class="panel" id="panel-allergens">
+      <h2>Allergene &amp; Zusatzstoffe</h2>
+      <p class="panel-desc">Das Lexikon unten auf der Speisekarten-Seite. Code ist z.B. <code>1</code> oder <code>A</code>, Name ist die Bezeichnung, Description die Erklärung.</p>
+      <div class="card">
+        <div class="card-header"><h3>Neues Allergen</h3></div>
+        <div class="grid-3">
+          <div>
+            <label for="alg-code">Code</label>
+            <input type="text" id="alg-code" placeholder="z.B. 1 oder A">
+          </div>
+          <div>
+            <label for="alg-name">Name</label>
+            <input type="text" id="alg-name" placeholder="z.B. Farbstoff">
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="btn primary" id="alg-add-btn" style="width:100%">Hinzufügen</button>
+          </div>
+        </div>
+        <div style="margin-top:1rem">
+          <label for="alg-description">Beschreibung (optional)</label>
+          <input type="text" id="alg-description" placeholder="z.B. Enthält künstlichen Farbstoff">
+        </div>
+      </div>
+      <div id="allergens-list" class="loading">Lade Allergene…</div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Toast container -->
+<div id="toast"></div>
+
+<!-- ═══════════════════════════════ SUPABASE CONFIG ══════════════════════════ -->
+<script>
+  // HIER EURE ECHTEN WERTE EINFÜGEN (gleich wie in index.html!)
+  window.SUPABASE_URL      = 'https://htvbuooggxfvjiuvsoyl.supabase.co';
+  window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh0dmJ1b29nZ3hmdmppdXZzb3lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3OTA2MDUsImV4cCI6MjA5MjM2NjYwNX0.RJKwUlccddd9jQAEbx45j9JV0qmiv8igpGYMQPuKgnQ';
+</script>
+
+<!-- ═══════════════════════════════ ADMIN LOGIC ═══════════════════════════════ -->
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const sb = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+
+/* ─────────────────────────────────────────────────
+   HELPERS
+   ───────────────────────────────────────────────── */
+const $  = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const esc = (s) => (s ?? '').toString()
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+function toast(msg, type='ok', ms=2800){
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  $('#toast').appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => {
+    el.classList.remove('show');
+    setTimeout(() => el.remove(), 300);
+  }, ms);
+}
+
+function show(viewId){
+  $$('.view').forEach(v => v.classList.remove('active'));
+  $('#' + viewId).classList.add('active');
+}
+
+/* ─────────────────────────────────────────────────
+   AUTH
+   ───────────────────────────────────────────────── */
+async function checkSession(){
+  const { data:{ session } } = await sb.auth.getSession();
+  if (session) {
+    $('#admin-email').textContent = session.user.email;
+    show('dashboard-view');
+    loadAll();
+  } else {
+    show('login-view');
+  }
+}
+
+$('#login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('#login-email').value.trim();
+  const password = $('#login-password').value;
+  const btn = $('#login-btn');
+  const errEl = $('#login-error');
+  errEl.textContent = '';
+  btn.disabled = true;
+  btn.textContent = 'Anmelden…';
+  try {
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    $('#login-password').value = '';
+    await checkSession();
+  } catch (err) {
+    errEl.textContent = err.message || 'Anmeldung fehlgeschlagen.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Anmelden';
+  }
+});
+
+$('#logout-btn').addEventListener('click', async () => {
+  await sb.auth.signOut();
+  location.reload();
+});
+
+/* ─────────────────────────────────────────────────
+   TAB SWITCHING
+   ───────────────────────────────────────────────── */
+$$('aside.sidebar nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    $$('aside.sidebar nav button').forEach(b => b.classList.toggle('active', b === btn));
+    $$('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+  });
+});
+
+/* ─────────────────────────────────────────────────
+   LOAD ALL DATA
+   ───────────────────────────────────────────────── */
+async function loadAll(){
+  await Promise.all([
+    loadContent(),
+    loadSettings(),
+    loadImages(),
+    loadSections(),
+    loadMenu(),
+    loadAllergens(),
+  ]);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   INHALTE (site_content)
+   ═══════════════════════════════════════════════════════════════════════════ */
+async function loadContent(){
+  const container = $('#content-list');
+  container.className = 'loading';
+  container.textContent = 'Lade Inhalte…';
+  const { data, error } = await sb.from('site_content')
+    .select('*')
+    .order('group_name', { ascending:true })
+    .order('sort_order', { ascending:true });
+  if (error) { container.textContent = 'Fehler: ' + error.message; return; }
+
+  container.className = '';
+  container.innerHTML = '';
+
+  // Gruppieren
+  const groups = {};
+  data.forEach(row => {
+    const g = row.group_name || 'Sonstiges';
+    (groups[g] ||= []).push(row);
+  });
+
+  Object.entries(groups).forEach(([groupName, rows]) => {
+    const title = document.createElement('div');
+    title.className = 'group-title';
+    title.textContent = groupName;
+    container.appendChild(title);
+
+    rows.forEach(row => {
+      const isLong = (row.value || '').length > 80 || row.content_type === 'html';
+      const el = document.createElement('div');
+      el.className = 'item';
+      el.innerHTML = `
+        <div class="item-header">
+          <div>
+            <div class="item-label">${esc(row.label || row.key)}</div>
+            <div class="item-key">${esc(row.key)}${row.content_type ? ' · ' + esc(row.content_type) : ''}</div>
+          </div>
+          <div class="item-actions">
+            <button class="btn sm primary" data-save>Speichern</button>
+          </div>
+        </div>
+        ${ isLong
+            ? `<textarea data-value>${esc(row.value || '')}</textarea>`
+            : `<input type="text" data-value value="${esc(row.value || '')}">`
+        }
+      `;
+      el.querySelector('[data-save]').addEventListener('click', async () => {
+        const newVal = el.querySelector('[data-value]').value;
+        const btn = el.querySelector('[data-save]');
+        btn.disabled = true; btn.textContent = '…';
+        const { error } = await sb.from('site_content')
+          .update({ value:newVal, updated_at:new Date().toISOString() })
+          .eq('id', row.id);
+        btn.disabled = false; btn.textContent = 'Speichern';
+        if (error) toast('Fehler: ' + error.message, 'err');
+        else { row.value = newVal; toast('Gespeichert'); }
+      });
+      container.appendChild(el);
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN (site_settings)
+   ═══════════════════════════════════════════════════════════════════════════ */
+async function loadSettings(){
+  const container = $('#design-list');
+  container.className = 'loading';
+  container.textContent = 'Lade Einstellungen…';
+  const { data, error } = await sb.from('site_settings')
+    .select('*')
+    .order('group_name', { ascending:true })
+    .order('sort_order', { ascending:true });
+  if (error) { container.textContent = 'Fehler: ' + error.message; return; }
+
+  container.className = '';
+  container.innerHTML = '';
+
+  const groups = {};
+  data.forEach(row => { (groups[row.group_name || 'Allgemein'] ||= []).push(row); });
+
+  Object.entries(groups).forEach(([gn, rows]) => {
+    const title = document.createElement('div');
+    title.className = 'group-title';
+    title.textContent = gn;
+    container.appendChild(title);
+
+    rows.forEach(row => {
+      const el = document.createElement('div');
+      el.className = 'item';
+      const isColor = row.setting_type === 'color' || /^#[0-9a-f]{3,8}$/i.test(row.value || '');
+      el.innerHTML = `
+        <div class="item-header">
+          <div>
+            <div class="item-label">${esc(row.label || row.key)}</div>
+            <div class="item-key">${esc(row.key)}${row.setting_type ? ' · ' + esc(row.setting_type) : ''}</div>
+          </div>
+          <div class="item-actions">
+            <button class="btn sm primary" data-save>Speichern</button>
+          </div>
+        </div>
+        ${ isColor
+            ? `<div class="row tight">
+                 <input type="color" data-value value="${esc(row.value || '#000000')}" style="max-width:80px">
+                 <input type="text" data-text value="${esc(row.value || '')}">
+               </div>`
+            : `<input type="text" data-value value="${esc(row.value || '')}">`
+        }
+      `;
+      if (isColor) {
+        const col = el.querySelector('input[type=color]');
+        const txt = el.querySelector('[data-text]');
+        col.addEventListener('input', () => txt.value = col.value);
+        txt.addEventListener('input', () => {
+          if (/^#[0-9a-f]{6}$/i.test(txt.value)) col.value = txt.value;
+        });
+      }
+      el.querySelector('[data-save]').addEventListener('click', async () => {
+        const newVal = isColor
+          ? el.querySelector('[data-text]').value
+          : el.querySelector('[data-value]').value;
+        const btn = el.querySelector('[data-save]');
+        btn.disabled = true; btn.textContent = '…';
+        const { error } = await sb.from('site_settings')
+          .update({ value:newVal, updated_at:new Date().toISOString() })
+          .eq('id', row.id);
+        btn.disabled = false; btn.textContent = 'Speichern';
+        if (error) toast('Fehler: ' + error.message, 'err');
+        else { row.value = newVal; toast('Gespeichert'); }
+      });
+      container.appendChild(el);
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BILDER (site_images + Storage)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const BUCKET = 'RhodosBilder';
+
+async function loadImages(){
+  const container = $('#images-list');
+  container.className = 'loading';
+  container.textContent = 'Lade Bilder…';
+  const { data, error } = await sb.from('site_images')
+    .select('*')
+    .order('group_name', { ascending:true })
+    .order('sort_order', { ascending:true });
+  if (error) { container.textContent = 'Fehler: ' + error.message; return; }
+  container.className = '';
+  container.innerHTML = '';
+
+  if (!data.length) {
+    container.innerHTML = '<div class="empty">Noch keine Medien hochgeladen.</div>';
+    return;
+  }
+
+  const grid = document.createElement('div');
+  grid.className = 'img-grid';
+  data.forEach(row => {
+    const isVideo = /\.(mp4|webm|mov|m4v)$/i.test(row.storage_path || '') || /video/.test(row.content_type || '');
+    const card = document.createElement('div');
+    card.className = 'img-card';
+    card.innerHTML = `
+      <div class="img-thumb">
+        ${ row.public_url
+            ? (isVideo
+                ? `<video src="${esc(row.public_url)}" muted></video>`
+                : `<img src="${esc(row.public_url)}" alt="">`)
+            : 'Kein Preview'
+        }
+      </div>
+      <div class="img-body">
+        <div class="label">${esc(row.label || row.key)}</div>
+        <div class="key">${esc(row.key)}${row.group_name ? ' · ' + esc(row.group_name) : ''}</div>
+        <input type="text" data-alt value="${esc(row.alt_text || '')}" placeholder="Alt-Text">
+        <div class="row tight" style="margin:0">
+          <button class="btn sm" data-save>Alt-Text speichern</button>
+          <button class="btn sm" data-copy>URL kopieren</button>
+          <button class="btn sm danger" data-del>Löschen</button>
+        </div>
+      </div>
+    `;
+    card.querySelector('[data-save]').addEventListener('click', async () => {
+      const alt = card.querySelector('[data-alt]').value;
+      const { error } = await sb.from('site_images')
+        .update({ alt_text:alt, updated_at:new Date().toISOString() })
+        .eq('id', row.id);
+      if (error) toast('Fehler: ' + error.message, 'err');
+      else toast('Alt-Text gespeichert');
+    });
+    card.querySelector('[data-copy]').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(row.public_url || '');
+        toast('URL kopiert');
+      } catch { toast('Kopieren fehlgeschlagen', 'err'); }
+    });
+    card.querySelector('[data-del]').addEventListener('click', async () => {
+      if (!confirm('Datei aus Storage und Tabelle löschen?')) return;
+      if (row.storage_path) {
+        await sb.storage.from(BUCKET).remove([row.storage_path]);
+      }
+      const { error } = await sb.from('site_images').delete().eq('id', row.id);
+      if (error) toast('Fehler: ' + error.message, 'err');
+      else { toast('Gelöscht'); loadImages(); }
+    });
+    grid.appendChild(card);
+  });
+  container.appendChild(grid);
+}
+
+$('#img-upload-btn').addEventListener('click', async () => {
+  const key   = $('#img-key').value.trim();
+  const label = $('#img-label').value.trim();
+  const alt   = $('#img-alt').value.trim();
+  const grp   = $('#img-group').value.trim();
+  const file  = $('#img-file').files[0];
+  const statusEl = $('#img-upload-status');
+
+  if (!key)  { toast('Schlüssel fehlt', 'err'); return; }
+  if (!file) { toast('Keine Datei gewählt', 'err'); return; }
+
+  const btn = $('#img-upload-btn');
+  btn.disabled = true; btn.textContent = 'Lade hoch…';
+  statusEl.textContent = 'Upload läuft…';
+
+  try {
+    // Pfad im Bucket: <key>/<timestamp>-<filename>
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const path = `${key}/${Date.now()}-${safeName}`;
+
+    const { error:upErr } = await sb.storage.from(BUCKET).upload(path, file, {
+      cacheControl: '3600',
+      upsert: false,
+      contentType: file.type || undefined,
+    });
+    if (upErr) throw upErr;
+
+    const { data:{ publicUrl } } = sb.storage.from(BUCKET).getPublicUrl(path);
+
+    // Upsert in site_images (anhand key)
+    const { error:dbErr } = await sb.from('site_images').upsert({
+      key,
+      label: label || key,
+      storage_path: path,
+      public_url: publicUrl,
+      alt_text: alt,
+      group_name: grp || null,
+      updated_at: new Date().toISOString(),
+    }, { onConflict: 'key' });
+    if (dbErr) throw dbErr;
+
+    toast('Hochgeladen');
+    statusEl.textContent = '';
+    $('#img-key').value = '';
+    $('#img-label').value = '';
+    $('#img-alt').value = '';
+    $('#img-group').value = '';
+    $('#img-file').value = '';
+    loadImages();
+  } catch (err) {
+    toast('Upload-Fehler: ' + (err.message || err), 'err', 5000);
+    statusEl.textContent = 'Fehler: ' + (err.message || err);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Hochladen & speichern';
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SEKTIONEN (site_sections)
+   ═══════════════════════════════════════════════════════════════════════════ */
+async function loadSections(){
+  const container = $('#sections-list');
+  container.className = 'loading';
+  container.textContent = 'Lade Sektionen…';
+  const { data, error } = await sb.from('site_sections')
+    .select('*').order('sort_order', { ascending:true });
+  if (error) { container.textContent = 'Fehler: ' + error.message; return; }
+  container.className = '';
+  container.innerHTML = '';
+
+  data.forEach(row => {
+    const el = document.createElement('div');
+    el.className = 'item';
+    el.innerHTML = `
+      <div class="item-header">
+        <div>
+          <div class="item-label">${esc(row.name || row.key)}</div>
+          <div class="item-key">${esc(row.key)}</div>
+        </div>
+        <label class="switch" title="Sichtbar?">
+          <input type="checkbox" ${row.is_visible ? 'checked' : ''}>
+          <span class="slider"></span>
+        </label>
+      </div>
+    `;
+    el.querySelector('input').addEventListener('change', async (e) => {
+      const visible = e.target.checked;
+      const { error } = await sb.from('site_sections')
+        .update({ is_visible:visible, updated_at:new Date().toISOString() })
+        .eq('id', row.id);
+      if (error) {
+        toast('Fehler: ' + error.message, 'err');
+        e.target.checked = !visible;
+      } else {
+        toast(visible ? 'Sektion eingeblendet' : 'Sektion ausgeblendet');
+      }
+    });
+    container.appendChild(el);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SPEISEKARTE (menu_categories + menu_items)
+   ═══════════════════════════════════════════════════════════════════════════ */
+async function loadMenu(){
+  const container = $('#menu-list');
+  container.className = 'loading';
+  container.textContent = 'Lade Speisekarte…';
+  const [catsRes, itemsRes] = await Promise.all([
+    sb.from('menu_categories').select('*').order('sort_order', { ascending:true }),
+    sb.from('menu_items').select('*').order('sort_order', { ascending:true }),
+  ]);
+  if (catsRes.error) { container.textContent = 'Fehler: ' + catsRes.error.message; return; }
+  if (itemsRes.error){ container.textContent = 'Fehler: ' + itemsRes.error.message; return; }
+  container.className = '';
+  container.innerHTML = '';
+
+  const itemsByCat = {};
+  itemsRes.data.forEach(it => { (itemsByCat[it.category_id] ||= []).push(it); });
+
+  catsRes.data.forEach(cat => {
+    const items = itemsByCat[cat.id] || [];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-header">
+        <div style="flex:1">
+          <input type="text" data-cat-name value="${esc(cat.name)}" style="font-weight:600;font-size:1rem">
+        </div>
+        <div class="actions">
+          <button class="btn sm" data-cat-save>Kategorie speichern</button>
+          <button class="btn sm danger" data-cat-del>Löschen</button>
+        </div>
+      </div>
+      <div class="row tight">
+        <div>
+          <label>Slug</label>
+          <input type="text" data-cat-slug value="${esc(cat.slug)}">
+        </div>
+        <div>
+          <label>Beschreibung</label>
+          <input type="text" data-cat-desc value="${esc(cat.description || '')}">
+        </div>
+        <div>
+          <label>Sichtbar</label>
+          <label class="switch" style="margin-top:.3rem">
+            <input type="checkbox" data-cat-visible ${cat.is_visible ? 'checked' : ''}>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <h4 style="margin:1.25rem 0 .5rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text-dim)">Gerichte (${items.length})</h4>
+      <div class="menu-items-list" data-items></div>
+      <div style="margin-top:.75rem">
+        <button class="btn sm" data-add-item>+ Gericht hinzufügen</button>
+      </div>
+    `;
+    const itemsEl = card.querySelector('[data-items]');
+    items.forEach(it => itemsEl.appendChild(renderMenuItem(it)));
+
+    // Kategorie speichern
+    card.querySelector('[data-cat-save]').addEventListener('click', async () => {
+      const { error } = await sb.from('menu_categories').update({
+        name: card.querySelector('[data-cat-name]').value,
+        slug: card.querySelector('[data-cat-slug]').value,
+        description: card.querySelector('[data-cat-desc]').value,
+        is_visible: card.querySelector('[data-cat-visible]').checked,
+        updated_at: new Date().toISOString(),
+      }).eq('id', cat.id);
+      if (error) toast('Fehler: ' + error.message, 'err');
+      else toast('Kategorie gespeichert');
+    });
+
+    // Kategorie löschen
+    card.querySelector('[data-cat-del]').addEventListener('click', async () => {
+      if (!confirm(`Kategorie "${cat.name}" mit ${items.length} Gerichten wirklich löschen?`)) return;
+      const { error } = await sb.from('menu_categories').delete().eq('id', cat.id);
+      if (error) toast('Fehler: ' + error.message, 'err');
+      else { toast('Kategorie gelöscht'); loadMenu(); }
+    });
+
+    // Gericht hinzufügen
+    card.querySelector('[data-add-item]').addEventListener('click', async () => {
+      const { data, error } = await sb.from('menu_items').insert({
+        category_id: cat.id,
+        name: 'Neues Gericht',
+        price: 0,
+        sort_order: items.length + 1,
+      }).select().single();
+      if (error) { toast('Fehler: ' + error.message, 'err'); return; }
+      itemsEl.appendChild(renderMenuItem(data));
+      toast('Gericht angelegt');
+    });
+
+    container.appendChild(card);
+  });
+}
+
+function renderMenuItem(it){
+  const row = document.createElement('div');
+  row.style.borderBottom = '1px solid var(--border)';
+  row.style.paddingBottom = '.75rem';
+  row.style.marginBottom = '.75rem';
+  const hasVariants = it.price_variants && Object.keys(it.price_variants).length > 0;
+  row.innerHTML = `
+    <div class="menu-item-row">
+      <input type="text" data-name value="${esc(it.name)}" placeholder="Name">
+      <input type="number" step="0.01" data-price value="${it.price ?? ''}" placeholder="Preis" ${hasVariants ? 'disabled' : ''}>
+      <input type="text" data-allergens value="${esc(Array.isArray(it.allergen_codes) ? it.allergen_codes.join(', ') : (it.allergen_codes || ''))}" placeholder="Allergene z.B. 1, 2, A">
+      <div style="display:flex;gap:.25rem;justify-content:flex-end">
+        <button class="btn sm" data-save>💾</button>
+        <button class="btn sm danger" data-del>✕</button>
+      </div>
+    </div>
+    <div style="margin-top:.4rem">
+      <input type="text" data-desc value="${esc(it.description || '')}" placeholder="Beschreibung (optional)">
+    </div>
+    <div style="margin-top:.4rem">
+      <label style="display:flex;align-items:center;gap:.5rem;font-size:.75rem">
+        <input type="checkbox" data-variants-toggle ${hasVariants ? 'checked' : ''} style="width:auto">
+        Mehrere Preisvarianten (z.B. klein/groß)
+      </label>
+      <textarea data-variants style="margin-top:.3rem;min-height:50px;font-family:'SF Mono',monospace;font-size:.8rem;${hasVariants?'':'display:none'}" placeholder='{"klein": 11.90, "groß": 13.90}'>${esc(hasVariants ? JSON.stringify(it.price_variants, null, 2) : '')}</textarea>
+    </div>
+  `;
+  const toggle = row.querySelector('[data-variants-toggle]');
+  const varTextarea = row.querySelector('[data-variants]');
+  const priceInput  = row.querySelector('[data-price]');
+  toggle.addEventListener('change', () => {
+    if (toggle.checked) {
+      varTextarea.style.display = '';
+      priceInput.disabled = true;
+      if (!varTextarea.value) varTextarea.value = '{\n  "klein": 0.00,\n  "groß": 0.00\n}';
+    } else {
+      varTextarea.style.display = 'none';
+      priceInput.disabled = false;
+      varTextarea.value = '';
+    }
+  });
+
+  row.querySelector('[data-save]').addEventListener('click', async () => {
+    const useVariants = toggle.checked;
+    let payload = {
+      name: row.querySelector('[data-name]').value,
+      description: row.querySelector('[data-desc]').value || null,
+      allergen_codes: (() => {
+        const arr = row.querySelector('[data-allergens]').value
+          .split(',').map(s => s.trim()).filter(Boolean);
+        // Im gleichen Format zurückschreiben wie geladen: Array (text[]) oder String (text)
+        if (Array.isArray(it.allergen_codes) || it.allergen_codes == null) return arr;
+        return arr.join(',');
+      })(),
+      updated_at: new Date().toISOString(),
+    };
+    if (useVariants) {
+      try {
+        payload.price_variants = JSON.parse(varTextarea.value);
+        payload.price = null;
+      } catch {
+        toast('Varianten-JSON ungültig', 'err'); return;
+      }
+    } else {
+      const p = parseFloat(priceInput.value);
+      if (isNaN(p)) { toast('Preis ungültig', 'err'); return; }
+      payload.price = p;
+      payload.price_variants = null;
+    }
+    const { error } = await sb.from('menu_items').update(payload).eq('id', it.id);
+    if (error) toast('Fehler: ' + error.message, 'err');
+    else toast('Gericht gespeichert');
+  });
+
+  row.querySelector('[data-del]').addEventListener('click', async () => {
+    if (!confirm('Gericht löschen?')) return;
+    const { error } = await sb.from('menu_items').delete().eq('id', it.id);
+    if (error) toast('Fehler: ' + error.message, 'err');
+    else { toast('Gelöscht'); row.remove(); }
+  });
+
+  return row;
+}
+
+$('#cat-add-btn').addEventListener('click', async () => {
+  const slug = $('#cat-slug').value.trim();
+  const name = $('#cat-name').value.trim();
+  if (!slug || !name) { toast('Slug und Name sind Pflicht', 'err'); return; }
+  const { error } = await sb.from('menu_categories').insert({
+    slug, name, sort_order: 999, is_visible: true,
+  });
+  if (error) toast('Fehler: ' + error.message, 'err');
+  else {
+    toast('Kategorie angelegt');
+    $('#cat-slug').value = ''; $('#cat-name').value = '';
+    loadMenu();
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ALLERGENE (allergens)
+   ═══════════════════════════════════════════════════════════════════════════ */
+async function loadAllergens(){
+  const container = $('#allergens-list');
+  container.className = 'loading';
+  container.textContent = 'Lade Allergene…';
+  const { data, error } = await sb.from('allergens')
+    .select('*').order('sort_order', { ascending:true });
+  if (error) { container.textContent = 'Fehler: ' + error.message; return; }
+  container.className = '';
+  container.innerHTML = '';
+
+  data.forEach(row => {
+    const el = document.createElement('div');
+    el.className = 'item';
+    el.innerHTML = `
+      <div class="menu-item-row" style="grid-template-columns:70px 1fr 2fr 100px">
+        <input type="text" data-code value="${esc(row.code)}" maxlength="3">
+        <input type="text" data-name value="${esc(row.name)}" placeholder="Name">
+        <input type="text" data-desc value="${esc(row.description || '')}" placeholder="Beschreibung">
+        <div style="display:flex;gap:.25rem;justify-content:flex-end">
+          <button class="btn sm" data-save>💾</button>
+          <button class="btn sm danger" data-del>✕</button>
+        </div>
+      </div>
+    `;
+    el.querySelector('[data-save]').addEventListener('click', async () => {
+      const { error } = await sb.from('allergens').update({
+        code: el.querySelector('[data-code]').value,
+        name: el.querySelector('[data-name]').value,
+        description: el.querySelector('[data-desc]').value,
+        updated_at: new Date().toISOString(),
+      }).eq('id', row.id);
+      if (error) toast('Fehler: ' + error.message, 'err');
+      else toast('Gespeichert');
+    });
+    el.querySelector('[data-del]').addEventListener('click', async () => {
+      if (!confirm('Allergen löschen?')) return;
+      const { error } = await sb.from('allergens').delete().eq('id', row.id);
+      if (error) toast('Fehler: ' + error.message, 'err');
+      else { toast('Gelöscht'); el.remove(); }
+    });
+    container.appendChild(el);
+  });
+}
+
+$('#alg-add-btn').addEventListener('click', async () => {
+  const code = $('#alg-code').value.trim();
+  const name = $('#alg-name').value.trim();
+  const description = $('#alg-description').value.trim();
+  if (!code || !name) { toast('Code und Name sind Pflicht', 'err'); return; }
+  const { error } = await sb.from('allergens').insert({
+    code, name, description: description || null, sort_order: 999,
+  });
+  if (error) toast('Fehler: ' + error.message, 'err');
+  else {
+    toast('Allergen angelegt');
+    $('#alg-code').value = ''; $('#alg-name').value = ''; $('#alg-description').value = '';
+    loadAllergens();
+  }
+});
+
+/* ─────────────────────────────────────────────────
+   INIT
+   ───────────────────────────────────────────────── */
+// Config-Check
+if (window.SUPABASE_URL === 'HIER_PROJECT_URL_EINFUEGEN' ||
+    window.SUPABASE_ANON_KEY === 'HIER_ANON_KEY_EINFUEGEN') {
+  document.body.insertAdjacentHTML('afterbegin',
+    '<div class="config-warning">⚠️ Bitte in admin.html die Supabase-Zugangsdaten eintragen (gleiche Werte wie in index.html).</div>');
+}
+
+checkSession();
+
+// Auto-Relogin wenn Session abläuft
+sb.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_OUT' || !session) {
+    show('login-view');
+  }
+});
+</script>
+
+</body>
+</html>

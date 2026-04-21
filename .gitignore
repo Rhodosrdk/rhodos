@@ -1,0 +1,27 @@
+# macOS System-Dateien
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Editor-Konfig
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Log-Dateien
+*.log
+
+# Interne Build-/Refactor-Artefakte
+_build/
+
+# Dependencies (falls später npm genutzt wird)
+node_modules/
+
+# Lokale Umgebungsvariablen (falls später benötigt)
+.env
+.env.local
+
+# Netlify CLI-Cache
+.netlify/
