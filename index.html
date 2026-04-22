@@ -1264,12 +1264,12 @@
     </div>
 
     <!-- TEAM -->
-    <div class="team-section-header reveal">
+    <div class="team-section-header reveal" data-section-key="team">
       <span class="section-eyebrow" data-content="team_eyebrow">Das Team</span>
       <h2 class="section-title" data-content="team_title">Die Gründer</h2>
       <div class="section-rule"></div>
     </div>
-    <div class="team-grid">
+    <div class="team-grid" data-section-key="team">
       <div class="team-card reveal">
         <div class="team-avatar">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#556b2f" stroke-width="1.2">
@@ -1295,12 +1295,12 @@
     </div>
 
     <!-- UNSERE WURZELN -->
-    <div class="wurzeln-header reveal">
+    <div class="wurzeln-header reveal" data-section-key="geschichte">
       <span class="section-eyebrow" data-content="history_eyebrow">Unsere Wurzeln</span>
       <h2 class="section-title" data-content="history_title">Geschichte</h2>
       <div class="section-rule"></div>
     </div>
-    <div class="timeline reveal">
+    <div class="timeline reveal" data-section-key="geschichte">
       <div class="timeline-item">
         <div class="timeline-year">[Jahr] — Die Idee</div>
         <p class="timeline-text">[Platzhalter – Wie entstand die Idee zum Rhodos Grill? Was hat die beiden Gründer dazu bewogen, sich in Köln-Rodenkirchen niederzulassen?]</p>
@@ -1436,30 +1436,35 @@
       <h2 class="section-title">Impressum</h2>
       <div class="section-rule"></div>
     </div>
-    <div style="max-width:700px; color:var(--muted); line-height:1.9; font-size:var(--text-sm);">
+    <div style="max-width:720px; color:var(--muted); line-height:1.9; font-size:var(--text-sm);">
+
       <p><strong style="color:var(--white);">Angaben gemäß § 5 TMG</strong></p>
-      <p style="margin-top:var(--space-4);">
-        [Vollständiger Name des Inhabers]<br>
-        Rhodos Grill<br>
-        Weißer Str. 43<br>
-        50996 Köln
-      </p>
+      <p style="margin-top:var(--space-3);" data-content-html="impressum_firma_adresse">[Firmenname / Rechtsform]<br>[Straße und Hausnummer]<br>[PLZ Ort]</p>
+
+      <div data-hide-if-empty="impressum_vertretung">
+        <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Vertreten durch</strong></p>
+        <p data-content-html="impressum_vertretung">[Name des Geschäftsführers]</p>
+      </div>
+
       <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Kontakt</strong></p>
       <p>
-        Telefon: <a href="tel:+492213511111" style="color:var(--accent);">0221 35 11 11</a><br>
-        E-Mail: <a href="mailto:[EMAIL EINTRAGEN]" style="color:var(--accent);">[E-Mail-Adresse eintragen]</a>
+        Telefon: <a data-content-phone href="tel:+492213511111" style="color:var(--accent);">0221 35 11 11</a><br>
+        E-Mail: <a data-content-email="impressum_email" href="mailto:info@example.de" style="color:var(--accent);">info@example.de</a>
       </p>
-      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Steuernummer / USt-IdNr.</strong></p>
-      <p>[Steuernummer oder USt-IdNr. eintragen]</p>
-      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</strong></p>
-      <p>
-        [Name des Verantwortlichen]<br>
-        Weißer Str. 43<br>
-        50996 Köln
-      </p>
-      <p style="margin-top:var(--space-6); font-size:var(--text-xs); color:var(--faint);">
-        ⚠️ Bitte alle Platzhalter in eckigen Klammern vor Veröffentlichung ausfüllen.
-      </p>
+
+      <div data-hide-if-empty="impressum_handelsregister">
+        <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Handelsregister</strong></p>
+        <p data-content-html="impressum_handelsregister">Amtsgericht Köln, HRB 12345</p>
+      </div>
+
+      <div data-hide-if-empty="impressum_ust_idnr">
+        <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Umsatzsteuer-Identifikationsnummer</strong></p>
+        <p data-content="impressum_ust_idnr">DE123456789</p>
+      </div>
+
+      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Zuständige Aufsichtsbehörde</strong></p>
+      <p data-content-html="impressum_aufsichtsbehoerde">Ordnungsamt der Stadt Köln<br>Willy-Brandt-Platz 2, 50679 Köln</p>
+
     </div>
   </div>
 </section>
@@ -1476,8 +1481,8 @@
 
       <p><strong style="color:var(--white);">1. Verantwortlicher</strong></p>
       <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br>
-      [Name des Inhabers], Rhodos Grill, Weißer Str. 43, 50996 Köln<br>
-      E-Mail: [E-Mail-Adresse eintragen]</p>
+      <span data-content-html="impressum_firma_adresse">[Firmenname / Rechtsform]<br>[Straße und Hausnummer]<br>[PLZ Ort]</span><br>
+      E-Mail: <a data-content-email="impressum_email" href="mailto:info@example.de" style="color:var(--accent);">info@example.de</a></p>
 
       <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">2. Hosting & Server-Logfiles</strong></p>
       <p>Beim Aufruf dieser Website erfasst der Hosting-Anbieter automatisch Informationen in Server-Logfiles (IP-Adresse, Browsertyp, Betriebssystem, Datum/Uhrzeit). Diese Daten sind technisch erforderlich und werden nicht mit anderen Daten zusammengeführt.</p>
@@ -1489,8 +1494,8 @@
       <p>Zur Darstellung von Google-Bewertungen wird die Google Places API genutzt (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Beim Laden der Seite wird eine Anfrage an Google-Server gestellt, dabei kann Ihre IP-Adresse übermittelt werden. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Darstellung aktueller Gästebewertungen). Datenschutzerklärung Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--accent);">policies.google.com/privacy</a></p>
 
       <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">5. Ihre Rechte</strong></p>
-      <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch. Bei Fragen wenden Sie sich an: [E-Mail-Adresse eintragen]<br>
-      Sie haben außerdem das Recht, sich bei der zuständigen Datenschutzaufsichtsbehörde zu beschweren.</p>
+      <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch. Bei Fragen wenden Sie sich an: <a data-content-email="impressum_email" href="mailto:info@example.de" style="color:var(--accent);">info@example.de</a><br>
+      Sie haben außerdem das Recht, sich bei der zuständigen Datenschutzaufsichtsbehörde zu beschweren. Zuständig ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf, <a href="https://www.ldi.nrw.de" target="_blank" rel="noopener" style="color:var(--accent);">www.ldi.nrw.de</a>.</p>
 
       <p style="margin-top:var(--space-6); font-size:var(--text-xs); color:var(--faint);">
         ⚠️ Bitte alle Platzhalter in eckigen Klammern vor Veröffentlichung ausfüllen und von einem Anwalt prüfen lassen.
@@ -1595,6 +1600,23 @@
         const val = content[key];
         el.setAttribute('content', (val == null) ? '' : val);
       }
+    });
+    // E-Mail-Link (setzt Text UND href=mailto:)
+    document.querySelectorAll('[data-content-email]').forEach(el => {
+      const key = el.dataset.contentEmail;
+      if (key in content) {
+        const val = content[key];
+        const clean = (val == null) ? '' : String(val).trim();
+        el.textContent = clean;
+        if (clean) el.setAttribute('href', 'mailto:' + clean);
+      }
+    });
+    // Ganze Blöcke ausblenden, wenn Feld leer ist
+    document.querySelectorAll('[data-hide-if-empty]').forEach(el => {
+      const key = el.dataset.hideIfEmpty;
+      const val = content[key];
+      const isEmpty = (val == null) || String(val).trim() === '';
+      el.style.display = isEmpty ? 'none' : '';
     });
     // Telefon-Link
     const phoneEl = document.querySelector('[data-content-phone]');
