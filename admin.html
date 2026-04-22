@@ -235,6 +235,33 @@
   .switch input:checked + .slider{background:var(--accent)}
   .switch input:checked + .slider::before{transform:translateX(18px)}
 
+  /* Logo card */
+  .logo-card{
+    background:var(--panel);border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:1.25rem;margin-bottom:1.5rem;
+    display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;
+  }
+  .logo-preview{
+    width:120px;height:120px;
+    border-radius:50%;
+    background:var(--panel-2);
+    border:2px dashed var(--border);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;flex-shrink:0;
+  }
+  .logo-preview img{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .logo-preview.has-logo{border-style:solid;border-color:var(--accent)}
+  .logo-placeholder{
+    font-size:.75rem;color:var(--text-dim);text-align:center;padding:.5rem;
+  }
+  .logo-info{flex:1;min-width:240px}
+  .logo-info h3{font-size:1.05rem;font-weight:600;margin-bottom:.4rem}
+  .logo-info p{font-size:.85rem;color:var(--text-dim);margin-bottom:.85rem;line-height:1.5}
+  .logo-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+
   /* Image toolbar */
   .img-toolbar{
     display:flex;gap:.5rem;flex-wrap:wrap;
@@ -462,6 +489,21 @@
       <h2>Bilder &amp; Medien</h2>
       <p class="panel-desc">Bilder &amp; Videos sind nach Bereichen sortiert (z.B. Hero, Galerie, Team). Du kannst jedes einzelne Bild ersetzen oder löschen, neue Bilder zu einem Bereich hinzufügen oder einen komplett neuen Bereich anlegen.</p>
 
+      <!-- Dediziertes Logo-Feld -->
+      <div class="logo-card">
+        <div class="logo-preview" id="logo-preview">
+          <span class="logo-placeholder">Kein Logo</span>
+        </div>
+        <div class="logo-info">
+          <h3>Restaurant-Logo</h3>
+          <p>Erscheint oben links in der Navigation und unten im Footer als rundes Icon. Empfohlen: quadratisches PNG mit transparentem Hintergrund, mind. 200×200 px.</p>
+          <div class="logo-actions">
+            <button class="btn primary" id="logo-upload-btn">Logo hochladen</button>
+            <button class="btn danger" id="logo-remove-btn" style="display:none">Logo entfernen</button>
+          </div>
+        </div>
+      </div>
+
       <div class="img-toolbar">
         <button class="btn primary" id="img-new-group-btn">+ Neuer Bereich</button>
         <button class="btn" id="img-new-standalone-btn">+ Einzelbild (kein Bereich)</button>
@@ -638,6 +680,7 @@ async function loadAll(){
     loadContent(),
     loadSettings(),
     loadImages(),
+    loadLogoCard(),
     loadSections(),
     loadMenu(),
     loadAllergens(),
@@ -1078,6 +1121,107 @@ async function deleteGroup(groupName, items){
 $('#img-new-group-btn').addEventListener('click', createNewGroup);
 $('#img-new-standalone-btn').addEventListener('click', addStandaloneImage);
 $('#img-reload-btn').addEventListener('click', loadImages);
+
+// ── DEDIZIERTES LOGO ───────────────────────────────────────────
+const LOGO_KEY = 'logo_image';
+
+async function loadLogoCard(){
+  const preview = $('#logo-preview');
+  const removeBtn = $('#logo-remove-btn');
+  const uploadBtn = $('#logo-upload-btn');
+
+  const { data, error } = await sb.from('site_images')
+    .select('*').eq('key', LOGO_KEY).maybeSingle();
+
+  if (error) {
+    preview.innerHTML = '<span class="logo-placeholder">Fehler beim Laden</span>';
+    return;
+  }
+
+  if (data && data.public_url) {
+    preview.innerHTML = `<img src="${esc(data.public_url)}" alt="">`;
+    preview.classList.add('has-logo');
+    removeBtn.style.display = '';
+    uploadBtn.textContent = 'Logo ersetzen';
+    // Klick auf das Vorschau-Bild öffnet Vollbild
+    preview.style.cursor = 'pointer';
+    preview.onclick = () => window.open(data.public_url, '_blank', 'noopener');
+  } else {
+    preview.innerHTML = '<span class="logo-placeholder">Kein Logo</span>';
+    preview.classList.remove('has-logo');
+    removeBtn.style.display = 'none';
+    uploadBtn.textContent = 'Logo hochladen';
+    preview.style.cursor = 'default';
+    preview.onclick = null;
+  }
+}
+
+async function uploadLogo(file){
+  toast('Lade Logo hoch…', 'info');
+  try {
+    // Existierenden Logo-Eintrag holen (für Storage-Cleanup)
+    const { data: existing } = await sb.from('site_images')
+      .select('*').eq('key', LOGO_KEY).maybeSingle();
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const path = `${LOGO_KEY}/${Date.now()}-${safeName}`;
+
+    const { error:upErr } = await sb.storage.from(BUCKET).upload(path, file, {
+      cacheControl: '3600', upsert: false,
+      contentType: file.type || undefined,
+    });
+    if (upErr) throw upErr;
+
+    const { data:{ publicUrl } } = sb.storage.from(BUCKET).getPublicUrl(path);
+
+    // Alte Datei aus Storage entfernen
+    if (existing?.storage_path) {
+      await sb.storage.from(BUCKET).remove([existing.storage_path]);
+    }
+
+    // Upsert in DB
+    const { error:dbErr } = await sb.from('site_images').upsert({
+      key: LOGO_KEY,
+      label: 'Restaurant-Logo',
+      group_name: 'Logo',
+      sort_order: 0,
+      storage_path: path,
+      public_url: publicUrl,
+      alt_text: 'Rhodos Grill Logo',
+      updated_at: new Date().toISOString(),
+    }, { onConflict: 'key' });
+    if (dbErr) throw dbErr;
+
+    toast('Logo gespeichert');
+    loadLogoCard();
+    loadImages();
+  } catch (err) {
+    toast('Fehler: ' + (err.message || err), 'err', 5000);
+  }
+}
+
+async function removeLogo(){
+  if (!confirm('Logo wirklich entfernen?\n\nDie Website zeigt dann wieder den Schriftzug "Rhodos Grill".')) return;
+  try {
+    const { data: existing } = await sb.from('site_images')
+      .select('*').eq('key', LOGO_KEY).maybeSingle();
+    if (existing?.storage_path) {
+      await sb.storage.from(BUCKET).remove([existing.storage_path]);
+    }
+    const { error } = await sb.from('site_images').delete().eq('key', LOGO_KEY);
+    if (error) throw error;
+    toast('Logo entfernt');
+    loadLogoCard();
+    loadImages();
+  } catch (err) {
+    toast('Fehler: ' + (err.message || err), 'err', 5000);
+  }
+}
+
+$('#logo-upload-btn').addEventListener('click', () => {
+  triggerFilePick(uploadLogo);
+});
+$('#logo-remove-btn').addEventListener('click', removeLogo);
 
 /* ═══════════════════════════════════════════════════════════════════════════
    SEKTIONEN (site_sections)
