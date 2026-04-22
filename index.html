@@ -1439,28 +1439,22 @@
     <div style="max-width:720px; color:var(--muted); line-height:1.9; font-size:var(--text-sm);">
 
       <p><strong style="color:var(--white);">Angaben gemäß § 5 TMG</strong></p>
-      <p style="margin-top:var(--space-3);" data-content-html="impressum_firma_adresse">[Firmenname / Rechtsform]<br>[Straße und Hausnummer]<br>[PLZ Ort]</p>
+      <p style="margin-top:var(--space-3);" data-content-html="impressum_firma_adresse">[Firmenname inkl. Rechtsform]<br>[Straße und Hausnummer]<br>[PLZ Ort]</p>
 
-      <div data-hide-if-empty="impressum_vertretung">
-        <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Vertreten durch</strong></p>
-        <p data-content-html="impressum_vertretung">[Name des Geschäftsführers]</p>
-      </div>
+      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Vertretungsberechtigte</strong></p>
+      <p data-content-html="impressum_vertretung">[Name der Vertretungsberechtigten]</p>
 
       <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Kontakt</strong></p>
       <p>
         Telefon: <a data-content-phone href="tel:+492213511111" style="color:var(--accent);">0221 35 11 11</a><br>
-        E-Mail: <a data-content-email="impressum_email" href="mailto:info@example.de" style="color:var(--accent);">info@example.de</a>
+        E-Mail: <a data-content-email="contact_email" href="mailto:info@example.de" style="color:var(--accent);">info@example.de</a>
       </p>
 
-      <div data-hide-if-empty="impressum_handelsregister">
-        <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Handelsregister</strong></p>
-        <p data-content-html="impressum_handelsregister">Amtsgericht Köln, HRB 12345</p>
-      </div>
+      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Handelsregister</strong></p>
+      <p data-content-html="impressum_handelsregister">[Zuständiges Amtsgericht], HRB [Nummer]</p>
 
-      <div data-hide-if-empty="impressum_ust_idnr">
-        <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Umsatzsteuer-Identifikationsnummer</strong></p>
-        <p data-content="impressum_ust_idnr">DE123456789</p>
-      </div>
+      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Umsatzsteuer-Identifikationsnummer</strong></p>
+      <p data-content="impressum_ust_idnr">[USt-IdNr. eintragen]</p>
 
       <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Zuständige Aufsichtsbehörde</strong></p>
       <p data-content-html="impressum_aufsichtsbehoerde">Ordnungsamt der Stadt Köln<br>Willy-Brandt-Platz 2, 50679 Köln</p>
@@ -1482,7 +1476,7 @@
       <p><strong style="color:var(--white);">1. Verantwortlicher</strong></p>
       <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br>
       <span data-content-html="impressum_firma_adresse">[Firmenname / Rechtsform]<br>[Straße und Hausnummer]<br>[PLZ Ort]</span><br>
-      E-Mail: <a data-content-email="impressum_email" href="mailto:info@example.de" style="color:var(--accent);">info@example.de</a></p>
+      E-Mail: <a data-content-email="contact_email" href="mailto:info@example.de" style="color:var(--accent);">info@example.de</a></p>
 
       <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">2. Hosting & Server-Logfiles</strong></p>
       <p>Beim Aufruf dieser Website erfasst der Hosting-Anbieter automatisch Informationen in Server-Logfiles (IP-Adresse, Browsertyp, Betriebssystem, Datum/Uhrzeit). Diese Daten sind technisch erforderlich und werden nicht mit anderen Daten zusammengeführt.</p>
@@ -1494,7 +1488,7 @@
       <p>Zur Darstellung von Google-Bewertungen wird die Google Places API genutzt (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Beim Laden der Seite wird eine Anfrage an Google-Server gestellt, dabei kann Ihre IP-Adresse übermittelt werden. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Darstellung aktueller Gästebewertungen). Datenschutzerklärung Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--accent);">policies.google.com/privacy</a></p>
 
       <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">5. Ihre Rechte</strong></p>
-      <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch. Bei Fragen wenden Sie sich an: <a data-content-email="impressum_email" href="mailto:info@example.de" style="color:var(--accent);">info@example.de</a><br>
+      <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch. Bei Fragen wenden Sie sich an: <a data-content-email="contact_email" href="mailto:info@example.de" style="color:var(--accent);">info@example.de</a><br>
       Sie haben außerdem das Recht, sich bei der zuständigen Datenschutzaufsichtsbehörde zu beschweren. Zuständig ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf, <a href="https://www.ldi.nrw.de" target="_blank" rel="noopener" style="color:var(--accent);">www.ldi.nrw.de</a>.</p>
 
       <p style="margin-top:var(--space-6); font-size:var(--text-xs); color:var(--faint);">
