@@ -5,9 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-content="meta_title">Rhodos Grill – Griechischer Imbiss Köln-Rodenkirchen</title>
   <meta name="description" data-content-attr="meta_description" content="Rhodos Grill – Griechische Küche in Köln-Rodenkirchen. Frische Zutaten, Gyros vom Grill, hausgemachte Saucen. Weißer Str. 43, 50996 Köln. Kein Lieferservice." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Rhodos Grill" />
+  <meta name="theme-color" content="#111111" />
+  <meta name="geo.region" content="DE-NW" />
+  <meta name="geo.placename" content="Köln-Rodenkirchen" />
+  <meta name="geo.position" content="50.8787;6.9970" />
+  <meta name="ICBM" content="50.8787, 6.9970" />
+
+  <meta property="og:url" content="https://rhodos-grill.netlify.app/" />
   <meta property="og:title" content="Rhodos Grill – Griechischer Imbiss Köln" />
   <meta property="og:description" content="Echte griechische Küche in Köln-Rodenkirchen. Kein Lieferservice – nur frisch vor Ort." />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rhodos Grill" />
+  <meta property="og:locale" content="de_DE" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rhodos Grill – Griechischer Imbiss Köln" />
+  <meta name="twitter:description" content="Echte griechische Küche in Köln-Rodenkirchen. Kein Lieferservice – nur frisch vor Ort." />
+
+  <link rel="canonical" href="https://rhodos-grill.netlify.app/" />
+
+  <!-- JSON-LD Structured Data – Restaurant Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Rhodos Grill",
+    "description": "Authentischer griechischer Imbiss in Köln-Rodenkirchen. Frische Zutaten, Gyros vom Grill, hausgemachte Saucen.",
+    "url": "https://rhodos-grill.netlify.app/",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Weißer Str. 43",
+      "addressLocality": "Köln",
+      "addressRegion": "NW",
+      "postalCode": "50996",
+      "addressCountry": "DE"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 50.8787,
+      "longitude": 6.9970
+    },
+    "servesCuisine": ["Greek", "Mediterranean", "Grill"],
+    "priceRange": "€€",
+    "acceptsReservations": false,
+    "hasMenu": "https://rhodos-grill.netlify.app/#speisekarte",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "11:00",
+        "closes": "22:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "12:00",
+        "closes": "22:00"
+      }
+    ]
+  }
+  </script>
 
   <!-- Fonts via Bunny Fonts – EU-Server, DSGVO-konform, kein Google-Tracking -->
   <link rel="preconnect" href="https://fonts.bunny.net" />
@@ -775,7 +834,9 @@
     }
 
     /* ── RESPONSIVE ────────────────────────────────────── */
+    /* Tablet & Medium Devices (860px and below) */
     @media (max-width: 860px) {
+      nav { padding: 0 clamp(1rem, 4vw, 1.5rem); }
       .kontakt-grid,
       .team-grid { grid-template-columns: 1fr; }
       .hours-grid { grid-template-columns: 1fr; }
@@ -783,24 +844,177 @@
       .gallery-grid { grid-template-columns: 1fr 1fr; }
       .gallery-item.wide { grid-column: span 2; }
       .reviews-grid { grid-template-columns: 1fr 1fr; }
+      section { padding: clamp(var(--space-12), 6vw, var(--space-20)) clamp(var(--space-4), 4vw, var(--space-6)); }
+      .menu-tabs { gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; }
+      .tab-btn { flex-shrink: 0; scroll-snap-align: start; }
     }
+
+    /* Mobile Devices (640px and below) */
     @media (max-width: 640px) {
+      nav {
+        height: 64px;
+        padding: 0 1rem;
+      }
+      .nav-logo img { height: 40px; }
       .nav-links { display: none; }
       .nav-links.open {
         display: flex; flex-direction: column;
-        position: fixed; top: 68px; left: 0; right: 0;
+        position: fixed; top: 64px; left: 0; right: 0;
         background: rgba(10,10,10,0.98);
-        padding: var(--space-6) var(--space-8);
-        gap: var(--space-5);
+        padding: var(--space-5) var(--space-4);
+        gap: var(--space-4);
         border-bottom: 1px solid var(--border);
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+        z-index: 99;
       }
-      .nav-links.open a { font-size: var(--text-sm); }
-      .nav-toggle { display: flex; }
-      .team-grid { grid-template-columns: 1fr; }
-      .hero-title { font-size: clamp(3.5rem, 20vw, 8rem); }
-      .gallery-grid { grid-template-columns: 1fr 1fr; }
-      .gallery-item.wide { grid-column: span 2; }
-      .reviews-grid { grid-template-columns: 1fr; }
+      .nav-links.open a {
+        font-size: var(--text-sm);
+        padding: var(--space-3) 0;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+      .nav-toggle {
+        display: flex;
+        min-height: 44px;
+        min-width: 44px;
+        align-items: center;
+        justify-content: center;
+      }
+      .info-bar {
+        margin-top: 64px;
+        padding: var(--space-2) var(--space-4);
+        font-size: var(--text-xs);
+      }
+      #hero {
+        min-height: 85vh;
+        padding: var(--space-16) var(--space-4);
+      }
+      .hero-title { font-size: clamp(2.5rem, 18vw, 4.5rem); }
+      .hero-subtitle { font-size: clamp(1.75rem, 12vw, 2.5rem); }
+      .hero-cta { padding: var(--space-3) var(--space-5); font-size: var(--text-xs); }
+      section { padding: clamp(var(--space-10), 6vw, var(--space-16)) var(--space-4); }
+      .section-title { font-size: var(--text-xl); }
+      .section-eyebrow { font-size: var(--text-xs); margin-bottom: var(--space-2); }
+      .section-rule { margin-bottom: var(--space-8); }
+      .team-grid { grid-template-columns: 1fr; gap: var(--space-5); }
+      .team-card { padding: var(--space-6); }
+      .team-name { font-size: var(--text-sm); }
+      .team-role { font-size: var(--text-xs); }
+      .gallery-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+      .gallery-item.wide { grid-column: span 1; }
+      .gallery-item.tall { grid-row: span 1; aspect-ratio: 4/3; }
+      .reviews-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+      .menu-tabs {
+        gap: var(--space-2);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: var(--space-2);
+      }
+      .tab-btn {
+        flex-shrink: 0;
+        scroll-snap-align: start;
+        padding: var(--space-2) var(--space-4);
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        font-size: var(--text-xs);
+      }
+      .menu-item { padding: var(--space-3) 0; }
+      .menu-item-name { font-size: var(--text-sm); }
+      .menu-item-desc { font-size: var(--text-xs); }
+      .menu-item-price { font-size: var(--text-sm); }
+      .kontakt-grid,
+      .hours-grid { grid-template-columns: 1fr; gap: var(--space-5); }
+      .info-item { padding: var(--space-4); }
+      .info-item h3 { font-size: var(--text-sm); }
+      footer { padding: var(--space-6) var(--space-4); }
+      footer h3 { font-size: var(--text-sm); }
+      .footer-link { padding: var(--space-2) 0; min-height: 44px; display: flex; align-items: center; }
+      #cookie-banner {
+        padding: var(--space-4) var(--space-3);
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-4);
+        padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0));
+      }
+      #cookie-banner button,
+      #cookie-banner a {
+        padding: var(--space-3) var(--space-4);
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    /* Small Mobile Devices (480px and below) */
+    @media (max-width: 480px) {
+      html { scroll-padding-top: 64px; }
+      nav { height: 60px; }
+      .nav-logo img { height: 36px; }
+      .nav-links.open {
+        top: 60px;
+      }
+      .info-bar {
+        margin-top: 60px;
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--text-xs);
+      }
+      #hero {
+        min-height: 80vh;
+        padding: var(--space-12) var(--space-3);
+      }
+      .hero-rule { height: 40px; }
+      .hero-title { font-size: clamp(2rem, 16vw, 3.5rem); word-spacing: 100vw; }
+      .hero-subtitle { font-size: clamp(1.25rem, 10vw, 2rem); }
+      .hero-label { font-size: var(--text-xs); }
+      .hero-address {
+        font-size: var(--text-xs);
+        word-break: break-word;
+      }
+      .section-inner { max-width: 100%; padding: 0; }
+      .section-title { font-size: clamp(1.5rem, 5vw, 1.875rem); }
+      .section-eyebrow { font-size: 0.65rem; letter-spacing: 0.3em; }
+      .team-card { padding: var(--space-4); }
+      .team-avatar { width: 48px; height: 48px; }
+      .team-name { font-size: var(--text-sm); }
+      .team-role { font-size: 0.75rem; }
+      .team-bio { font-size: var(--text-xs); }
+      .menu-cat-header {
+        padding: var(--space-2) var(--space-3);
+        gap: var(--space-2);
+      }
+      .menu-cat-header h3 {
+        font-size: var(--text-xs);
+        flex-basis: 100%;
+      }
+      .menu-item-name { font-size: var(--text-xs); }
+      .menu-item-desc { font-size: 0.75rem; }
+      .menu-item-price { font-size: var(--text-xs); }
+      .tab-btn { padding: var(--space-2) var(--space-3); font-size: 0.7rem; letter-spacing: 0.08em; }
+      .hours-grid, .kontakt-grid { gap: var(--space-4); }
+      .info-item { padding: var(--space-3); }
+      .info-item h3 { font-size: var(--text-xs); }
+      .info-item p { font-size: var(--text-xs); }
+      footer { padding: var(--space-4) var(--space-3); }
+      footer h3 { font-size: var(--text-xs); }
+      .footer-link { font-size: var(--text-xs); padding: var(--space-2) 0; }
+      iframe { max-width: 100%; }
+    }
+
+    /* Reduced Motion for Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* High DPI / Retina Displays */
+    @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+      body { -webkit-font-smoothing: subpixel-antialiased; }
     }
 
     /* ── SCROLL FADE ───────────────────────────────────── */
@@ -1052,7 +1266,7 @@
     <!-- TEAM -->
     <div class="team-section-header reveal">
       <span class="section-eyebrow" data-content="team_eyebrow">Das Team</span>
-      <h3 class="section-title" data-content="team_title">Die Gründer</h3>
+      <h2 class="section-title" data-content="team_title">Die Gründer</h2>
       <div class="section-rule"></div>
     </div>
     <div class="team-grid">
@@ -1083,7 +1297,7 @@
     <!-- UNSERE WURZELN -->
     <div class="wurzeln-header reveal">
       <span class="section-eyebrow" data-content="history_eyebrow">Unsere Wurzeln</span>
-      <h3 class="section-title" data-content="history_title">Geschichte</h3>
+      <h2 class="section-title" data-content="history_title">Geschichte</h2>
       <div class="section-rule"></div>
     </div>
     <div class="timeline reveal">
@@ -1412,6 +1626,7 @@
   // ── 3. Sektions-Sichtbarkeit ───────────────────────
   function applySections(sections) {
     const map = {
+      hero:            '#hero',
       info_bar:        '.info-bar',
       speisekarte:     '#speisekarte',
       einblicke:       '#einblicke',
@@ -1420,10 +1635,11 @@
       oeffnungszeiten: '#oeffnungszeiten',
       kontakt:         '#kontakt',
     };
-    for (const [key, selector] of Object.entries(map)) {
-      if (sections[key] === false) {
-        document.querySelectorAll(selector).forEach(el => el.style.display = 'none');
-      }
+    for (const [key, visible] of Object.entries(sections)) {
+      const selector = map[key] || '[data-section-key="' + key + '"]';
+      document.querySelectorAll(selector).forEach(el => {
+        el.style.display = (visible === false) ? 'none' : '';
+      });
     }
   }
 
