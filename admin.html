@@ -235,26 +235,113 @@
   .switch input:checked + .slider{background:var(--accent)}
   .switch input:checked + .slider::before{transform:translateX(18px)}
 
+  /* Image toolbar */
+  .img-toolbar{
+    display:flex;gap:.5rem;flex-wrap:wrap;
+    margin-bottom:1.5rem;
+  }
+  .img-toolbar #img-reload-btn{margin-left:auto}
+
+  /* Image groups */
+  .img-group-section{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:1rem 1.25rem 1.25rem;
+    margin-bottom:1.25rem;
+  }
+  .img-group-header{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;flex-wrap:wrap;
+    padding-bottom:.85rem;margin-bottom:1rem;
+    border-bottom:1px solid var(--border);
+  }
+  .img-group-title{
+    display:flex;align-items:baseline;gap:.6rem;
+  }
+  .img-group-title .name{
+    font-size:1.05rem;font-weight:600;
+  }
+  .img-group-title .count{
+    font-size:.75rem;color:var(--text-dim);
+    background:var(--panel-2);padding:.1rem .5rem;border-radius:10px;
+  }
+  .img-group-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+
   /* Image grid */
   .img-grid{
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
     gap:1rem;
   }
   .img-card{
     background:var(--panel-2);border:1px solid var(--border);
     border-radius:var(--radius);overflow:hidden;
     display:flex;flex-direction:column;
+    transition:border-color .15s, transform .15s;
   }
+  .img-card:hover{border-color:var(--text-dim)}
   .img-thumb{
-    aspect-ratio:16/10;background:#000;display:flex;
+    aspect-ratio:4/3;background:#000;display:flex;
     align-items:center;justify-content:center;
     color:var(--text-dim);font-size:.75rem;
-    overflow:hidden;
+    overflow:hidden;position:relative;
   }
-  .img-thumb img,.img-thumb video{width:100%;height:100%;object-fit:cover}
-  .img-body{padding:.75rem;flex:1;display:flex;flex-direction:column;gap:.4rem}
-  .img-body .label{font-size:.8rem;font-weight:500;margin:0}
-  .img-body .key{font-family:"SF Mono",monospace;font-size:.7rem;color:var(--text-dim)}
+  .img-thumb img,.img-thumb video{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .img-thumb .empty-icon{
+    font-size:2rem;opacity:.4;
+  }
+  .img-thumb-overlay{
+    position:absolute;inset:0;
+    background:rgba(0,0,0,.55);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;transition:opacity .15s;
+    font-size:.8rem;font-weight:500;color:#fff;
+    letter-spacing:.5px;text-transform:uppercase;
+    pointer-events:none;
+  }
+  .img-card:hover .img-thumb-overlay{opacity:1}
+  .img-body{padding:.85rem .9rem;flex:1;display:flex;flex-direction:column;gap:.5rem}
+  .img-body .label{font-size:.9rem;font-weight:600;margin:0;color:var(--text)}
+  .img-body .key{
+    font-family:"SF Mono",monospace;font-size:.7rem;color:var(--text-dim);
+    background:var(--bg);padding:.15rem .4rem;border-radius:4px;
+    align-self:flex-start;word-break:break-all;
+  }
+  .img-body input[type="text"]{font-size:.8rem;padding:.4rem .55rem}
+  .img-actions{
+    display:grid;grid-template-columns:1fr 1fr;gap:.4rem;
+    margin-top:.3rem;
+  }
+  .img-actions .btn{justify-content:center;padding:.4rem .5rem;font-size:.75rem}
+  .img-actions .btn.full{grid-column:1 / -1}
+
+  /* "Foto hinzufügen" placeholder card */
+  .img-add-card{
+    background:var(--panel-2);
+    border:2px dashed var(--border);
+    border-radius:var(--radius);
+    aspect-ratio:auto;min-height:240px;
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:.5rem;
+    color:var(--text-dim);font-size:.85rem;
+    cursor:pointer;transition:all .15s;
+  }
+  .img-add-card:hover{
+    border-color:var(--accent);color:var(--accent);
+    background:rgba(85,107,47,.05);
+  }
+  .img-add-card .plus{font-size:2rem;line-height:1;font-weight:300}
+
+  /* Empty state */
+  .img-empty{
+    text-align:center;padding:3rem 1rem;
+    color:var(--text-dim);
+    border:2px dashed var(--border);
+    border-radius:var(--radius);
+  }
+  .img-empty .icon{font-size:2.5rem;margin-bottom:.5rem;opacity:.4}
 
   /* Toast */
   #toast{
@@ -373,43 +460,17 @@
     <!-- ─── BILDER ─── -->
     <section class="panel" id="panel-images">
       <h2>Bilder &amp; Medien</h2>
-      <p class="panel-desc">Hochgeladene Bilder und Videos für die Website. Pro Bild-Slot (z.B. Hero-Hintergrund) gibt es einen festen Schlüssel.</p>
-      <div class="card">
-        <div class="card-header">
-          <h3>Neues Medium hochladen</h3>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label for="img-key">Schlüssel (key)</label>
-            <input type="text" id="img-key" placeholder="z.B. hero_background, gallery_1, team_1_avatar">
-          </div>
-          <div>
-            <label for="img-label">Bezeichnung</label>
-            <input type="text" id="img-label" placeholder="Menschenlesbarer Name, z.B. Hero-Hintergrund">
-          </div>
-        </div>
-        <div class="row">
-          <div>
-            <label for="img-alt">Alt-Text (SEO + Barrierefreiheit)</label>
-            <input type="text" id="img-alt" placeholder="z.B. Geschmorter Gyros-Teller mit Pita">
-          </div>
-          <div>
-            <label for="img-group">Gruppe (optional)</label>
-            <input type="text" id="img-group" placeholder="z.B. gallery, team, hero">
-          </div>
-        </div>
-        <div class="row">
-          <div>
-            <label for="img-file">Datei wählen (max 50 MB)</label>
-            <input type="file" id="img-file" accept="image/*,video/*">
-          </div>
-          <div style="max-width:200px;display:flex;align-items:flex-end">
-            <button class="btn primary" id="img-upload-btn" style="width:100%">Hochladen &amp; speichern</button>
-          </div>
-        </div>
-        <div id="img-upload-status" style="color:var(--text-dim);font-size:.8rem;margin-top:.5rem"></div>
+      <p class="panel-desc">Bilder &amp; Videos sind nach Bereichen sortiert (z.B. Hero, Galerie, Team). Du kannst jedes einzelne Bild ersetzen oder löschen, neue Bilder zu einem Bereich hinzufügen oder einen komplett neuen Bereich anlegen.</p>
+
+      <div class="img-toolbar">
+        <button class="btn primary" id="img-new-group-btn">+ Neuer Bereich</button>
+        <button class="btn" id="img-new-standalone-btn">+ Einzelbild (kein Bereich)</button>
+        <button class="btn" id="img-reload-btn" title="Liste neu laden">↻</button>
       </div>
-      <h3 style="margin:1.5rem 0 1rem">Vorhandene Medien</h3>
+
+      <!-- Versteckter File-Input – wird programmatisch ausgelöst -->
+      <input type="file" id="img-hidden-file" accept="image/*,video/*" style="display:none">
+
       <div id="images-list" class="loading">Lade Bilder…</div>
     </section>
 
@@ -725,133 +786,300 @@ async function loadSettings(){
    ═══════════════════════════════════════════════════════════════════════════ */
 const BUCKET = 'RhodosBilder';
 
+// Cache für aktuelle Bilder-Daten (für key-Generierung etc.)
+let _imagesCache = [];
+
 async function loadImages(){
   const container = $('#images-list');
   container.className = 'loading';
   container.textContent = 'Lade Bilder…';
   const { data, error } = await sb.from('site_images')
     .select('*')
-    .order('group_name', { ascending:true })
-    .order('sort_order', { ascending:true });
+    .order('group_name', { ascending:true, nullsFirst:false })
+    .order('sort_order', { ascending:true })
+    .order('key', { ascending:true });
   if (error) { container.textContent = 'Fehler: ' + error.message; return; }
   container.className = '';
   container.innerHTML = '';
+  _imagesCache = data || [];
 
   if (!data.length) {
-    container.innerHTML = '<div class="empty">Noch keine Medien hochgeladen.</div>';
+    container.innerHTML = `
+      <div class="img-empty">
+        <div class="icon">📷</div>
+        <div>Noch keine Bilder hochgeladen.</div>
+        <div style="margin-top:.75rem;font-size:.8rem">Klicke oben auf <strong>+ Neuer Bereich</strong>, um loszulegen.</div>
+      </div>`;
     return;
   }
 
-  const grid = document.createElement('div');
-  grid.className = 'img-grid';
+  // Gruppieren nach group_name (null/leer => "Einzelbilder")
+  const groups = new Map();
   data.forEach(row => {
-    const isVideo = /\.(mp4|webm|mov|m4v)$/i.test(row.storage_path || '') || /video/.test(row.content_type || '');
-    const card = document.createElement('div');
-    card.className = 'img-card';
-    card.innerHTML = `
-      <div class="img-thumb">
-        ${ row.public_url
-            ? (isVideo
-                ? `<video src="${esc(row.public_url)}" muted></video>`
-                : `<img src="${esc(row.public_url)}" alt="">`)
-            : 'Kein Preview'
-        }
-      </div>
-      <div class="img-body">
-        <div class="label">${esc(row.label || row.key)}</div>
-        <div class="key">${esc(row.key)}${row.group_name ? ' · ' + esc(row.group_name) : ''}</div>
-        <input type="text" data-alt value="${esc(row.alt_text || '')}" placeholder="Alt-Text">
-        <div class="row tight" style="margin:0">
-          <button class="btn sm" data-save>Alt-Text speichern</button>
-          <button class="btn sm" data-copy>URL kopieren</button>
-          <button class="btn sm danger" data-del>Löschen</button>
+    const g = row.group_name || '__none__';
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(row);
+  });
+
+  groups.forEach((items, groupName) => {
+    const isStandalone = groupName === '__none__';
+    const displayName  = isStandalone ? 'Einzelbilder' : groupName;
+    const section = document.createElement('div');
+    section.className = 'img-group-section';
+    section.innerHTML = `
+      <div class="img-group-header">
+        <div class="img-group-title">
+          <span class="name">${esc(displayName)}</span>
+          <span class="count">${items.length} ${items.length === 1 ? 'Bild' : 'Bilder'}</span>
+        </div>
+        <div class="img-group-actions">
+          ${ !isStandalone
+              ? `<button class="btn primary sm" data-add-to-group>+ Foto hinzufügen</button>
+                 <button class="btn sm danger" data-del-group>Bereich löschen</button>`
+              : `<button class="btn sm" data-add-standalone>+ Einzelbild</button>` }
         </div>
       </div>
+      <div class="img-grid"></div>
     `;
-    card.querySelector('[data-save]').addEventListener('click', async () => {
-      const alt = card.querySelector('[data-alt]').value;
-      const { error } = await sb.from('site_images')
-        .update({ alt_text:alt, updated_at:new Date().toISOString() })
-        .eq('id', row.id);
-      if (error) toast('Fehler: ' + error.message, 'err');
-      else toast('Alt-Text gespeichert');
-    });
-    card.querySelector('[data-copy]').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(row.public_url || '');
-        toast('URL kopiert');
-      } catch { toast('Kopieren fehlgeschlagen', 'err'); }
-    });
-    card.querySelector('[data-del]').addEventListener('click', async () => {
-      if (!confirm('Datei aus Storage und Tabelle löschen?')) return;
-      if (row.storage_path) {
-        await sb.storage.from(BUCKET).remove([row.storage_path]);
-      }
-      const { error } = await sb.from('site_images').delete().eq('id', row.id);
-      if (error) toast('Fehler: ' + error.message, 'err');
-      else { toast('Gelöscht'); loadImages(); }
-    });
-    grid.appendChild(card);
+    const grid = section.querySelector('.img-grid');
+    items.forEach(row => grid.appendChild(buildImageCard(row)));
+    container.appendChild(section);
+
+    // Add-to-group Button
+    const addBtn = section.querySelector('[data-add-to-group]');
+    if (addBtn) addBtn.addEventListener('click', () => addPhotoToGroup(groupName));
+
+    const addStandalone = section.querySelector('[data-add-standalone]');
+    if (addStandalone) addStandalone.addEventListener('click', () => addStandaloneImage());
+
+    // Delete-group Button (löscht alle Bilder des Bereichs)
+    const delGroupBtn = section.querySelector('[data-del-group]');
+    if (delGroupBtn) delGroupBtn.addEventListener('click', () => deleteGroup(groupName, items));
   });
-  container.appendChild(grid);
 }
 
-$('#img-upload-btn').addEventListener('click', async () => {
-  const key   = $('#img-key').value.trim();
-  const label = $('#img-label').value.trim();
-  const alt   = $('#img-alt').value.trim();
-  const grp   = $('#img-group').value.trim();
-  const file  = $('#img-file').files[0];
-  const statusEl = $('#img-upload-status');
+function buildImageCard(row){
+  const isVideo = /\.(mp4|webm|mov|m4v)$/i.test(row.storage_path || '') || /video/.test(row.content_type || '');
+  const card = document.createElement('div');
+  card.className = 'img-card';
+  card.innerHTML = `
+    <div class="img-thumb">
+      ${ row.public_url
+          ? (isVideo
+              ? `<video src="${esc(row.public_url)}" muted></video>`
+              : `<img src="${esc(row.public_url)}" alt="">`)
+          : '<span class="empty-icon">📷</span>'
+      }
+      <div class="img-thumb-overlay">Klick für Vollbild</div>
+    </div>
+    <div class="img-body">
+      <input type="text" data-label value="${esc(row.label || '')}" placeholder="Bezeichnung">
+      <div class="key">${esc(row.key)}</div>
+      <input type="text" data-alt value="${esc(row.alt_text || '')}" placeholder="Alt-Text (für SEO)">
+      <div class="img-actions">
+        <button class="btn sm" data-save>Speichern</button>
+        <button class="btn sm" data-replace>Bild ersetzen</button>
+        <button class="btn sm" data-copy>URL kopieren</button>
+        <button class="btn sm danger" data-del>Löschen</button>
+      </div>
+    </div>
+  `;
 
-  if (!key)  { toast('Schlüssel fehlt', 'err'); return; }
-  if (!file) { toast('Keine Datei gewählt', 'err'); return; }
+  // Vollbild-Vorschau
+  if (row.public_url && !isVideo) {
+    card.querySelector('.img-thumb').addEventListener('click', () => {
+      window.open(row.public_url, '_blank', 'noopener');
+    });
+    card.querySelector('.img-thumb').style.cursor = 'pointer';
+  }
 
-  const btn = $('#img-upload-btn');
-  btn.disabled = true; btn.textContent = 'Lade hoch…';
-  statusEl.textContent = 'Upload läuft…';
+  // Speichern (Label + Alt-Text)
+  card.querySelector('[data-save]').addEventListener('click', async () => {
+    const label = card.querySelector('[data-label]').value.trim();
+    const alt   = card.querySelector('[data-alt]').value.trim();
+    const { error } = await sb.from('site_images')
+      .update({ label: label || row.key, alt_text: alt, updated_at: new Date().toISOString() })
+      .eq('id', row.id);
+    if (error) toast('Fehler: ' + error.message, 'err');
+    else { toast('Gespeichert'); loadImages(); }
+  });
 
+  // Bild ersetzen
+  card.querySelector('[data-replace]').addEventListener('click', () => {
+    triggerFilePick(async (file) => {
+      await replaceImageFile(row, file);
+    });
+  });
+
+  // URL kopieren
+  card.querySelector('[data-copy]').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(row.public_url || '');
+      toast('URL kopiert');
+    } catch { toast('Kopieren fehlgeschlagen', 'err'); }
+  });
+
+  // Einzeln löschen
+  card.querySelector('[data-del]').addEventListener('click', async () => {
+    if (!confirm(`Bild "${row.label || row.key}" wirklich löschen?\n\nDie Datei wird endgültig aus Storage entfernt.`)) return;
+    if (row.storage_path) {
+      await sb.storage.from(BUCKET).remove([row.storage_path]);
+    }
+    const { error } = await sb.from('site_images').delete().eq('id', row.id);
+    if (error) toast('Fehler: ' + error.message, 'err');
+    else { toast('Gelöscht'); loadImages(); }
+  });
+
+  return card;
+}
+
+// ── File-Picker-Helper ─────────────────────────────────────────
+function triggerFilePick(callback){
+  const input = $('#img-hidden-file');
+  // Vorherige Listener entfernen
+  const newInput = input.cloneNode(true);
+  input.parentNode.replaceChild(newInput, input);
+  newInput.addEventListener('change', () => {
+    const file = newInput.files[0];
+    if (file) callback(file);
+    newInput.value = '';
+  }, { once: true });
+  newInput.click();
+}
+
+// ── Bild ersetzen (selber Key, neue Datei) ─────────────────────
+async function replaceImageFile(row, file){
+  toast('Ersetze Bild…', 'info');
   try {
-    // Pfad im Bucket: <key>/<timestamp>-<filename>
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-    const path = `${key}/${Date.now()}-${safeName}`;
+    const path = `${row.key}/${Date.now()}-${safeName}`;
 
     const { error:upErr } = await sb.storage.from(BUCKET).upload(path, file, {
-      cacheControl: '3600',
-      upsert: false,
+      cacheControl: '3600', upsert: false,
       contentType: file.type || undefined,
     });
     if (upErr) throw upErr;
 
     const { data:{ publicUrl } } = sb.storage.from(BUCKET).getPublicUrl(path);
 
-    // Upsert in site_images (anhand key)
-    const { error:dbErr } = await sb.from('site_images').upsert({
-      key,
-      label: label || key,
-      storage_path: path,
-      public_url: publicUrl,
-      alt_text: alt,
-      group_name: grp || null,
+    // Alte Datei aus Storage entfernen
+    if (row.storage_path) {
+      await sb.storage.from(BUCKET).remove([row.storage_path]);
+    }
+
+    // DB aktualisieren
+    const { error:dbErr } = await sb.from('site_images')
+      .update({
+        storage_path: path, public_url: publicUrl,
+        content_type: file.type || null,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', row.id);
+    if (dbErr) throw dbErr;
+
+    toast('Bild ersetzt');
+    loadImages();
+  } catch (err) {
+    toast('Fehler: ' + (err.message || err), 'err', 5000);
+  }
+}
+
+// ── Foto in bestehenden Bereich hinzufügen ─────────────────────
+async function addPhotoToGroup(groupName){
+  // Nächsten freien Key finden (z.B. gallery_1, gallery_2, …)
+  const existingKeys = _imagesCache
+    .filter(r => r.group_name === groupName)
+    .map(r => r.key);
+  const prefix = groupName.toLowerCase().replace(/[^a-z0-9_]/g, '_');
+  let n = 1;
+  while (existingKeys.includes(`${prefix}_${n}`)) n++;
+  const suggestedKey = `${prefix}_${n}`;
+
+  const key = prompt(`Schlüssel für das neue Bild im Bereich "${groupName}":\n\n(Ein eindeutiger technischer Name, z.B. "${suggestedKey}". Wird vom Code referenziert.)`, suggestedKey);
+  if (!key || !key.trim()) return;
+  const cleanKey = key.trim();
+  if (_imagesCache.find(r => r.key === cleanKey)) {
+    toast('Schlüssel existiert bereits', 'err'); return;
+  }
+  const label = prompt('Bezeichnung (für dich, z.B. "Gyros-Teller"):', '') || cleanKey;
+
+  triggerFilePick(async (file) => {
+    await uploadNewImage({ key:cleanKey, label, group_name:groupName, alt_text:'', file });
+  });
+}
+
+// ── Einzelbild ohne Gruppe hinzufügen ──────────────────────────
+async function addStandaloneImage(){
+  const key = prompt('Schlüssel für das Bild (eindeutiger technischer Name, z.B. "logo_image"):', '');
+  if (!key || !key.trim()) return;
+  const cleanKey = key.trim();
+  if (_imagesCache.find(r => r.key === cleanKey)) {
+    toast('Schlüssel existiert bereits', 'err'); return;
+  }
+  const label = prompt('Bezeichnung (für dich):', '') || cleanKey;
+
+  triggerFilePick(async (file) => {
+    await uploadNewImage({ key:cleanKey, label, group_name:null, alt_text:'', file });
+  });
+}
+
+// ── Komplett neuen Bereich anlegen ─────────────────────────────
+async function createNewGroup(){
+  const groupName = prompt('Name des neuen Bereichs (z.B. "Galerie", "Team", "Mittagstisch"):', '');
+  if (!groupName || !groupName.trim()) return;
+  const cleanGroup = groupName.trim();
+  // Direkt erstes Bild dazu
+  addPhotoToGroup(cleanGroup);
+}
+
+// ── Generische Upload-Funktion ─────────────────────────────────
+async function uploadNewImage({ key, label, group_name, alt_text, file }){
+  toast('Lade hoch…', 'info');
+  try {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const path = `${key}/${Date.now()}-${safeName}`;
+
+    const { error:upErr } = await sb.storage.from(BUCKET).upload(path, file, {
+      cacheControl: '3600', upsert: false,
+      contentType: file.type || undefined,
+    });
+    if (upErr) throw upErr;
+
+    const { data:{ publicUrl } } = sb.storage.from(BUCKET).getPublicUrl(path);
+
+    const { error:dbErr } = await sb.from('site_images').insert({
+      key, label: label || key,
+      storage_path: path, public_url: publicUrl,
+      content_type: file.type || null,
+      alt_text, group_name: group_name || null,
       updated_at: new Date().toISOString(),
-    }, { onConflict: 'key' });
+    });
     if (dbErr) throw dbErr;
 
     toast('Hochgeladen');
-    statusEl.textContent = '';
-    $('#img-key').value = '';
-    $('#img-label').value = '';
-    $('#img-alt').value = '';
-    $('#img-group').value = '';
-    $('#img-file').value = '';
     loadImages();
   } catch (err) {
-    toast('Upload-Fehler: ' + (err.message || err), 'err', 5000);
-    statusEl.textContent = 'Fehler: ' + (err.message || err);
-  } finally {
-    btn.disabled = false; btn.textContent = 'Hochladen & speichern';
+    toast('Fehler: ' + (err.message || err), 'err', 5000);
   }
-});
+}
+
+// ── Ganzen Bereich löschen ─────────────────────────────────────
+async function deleteGroup(groupName, items){
+  if (!confirm(`Wirklich den gesamten Bereich "${groupName}" mit ${items.length} ${items.length === 1 ? 'Bild' : 'Bildern'} löschen?\n\nAlle Dateien werden endgültig aus dem Storage entfernt.`)) return;
+  const paths = items.map(r => r.storage_path).filter(Boolean);
+  if (paths.length) {
+    await sb.storage.from(BUCKET).remove(paths);
+  }
+  const ids = items.map(r => r.id);
+  const { error } = await sb.from('site_images').delete().in('id', ids);
+  if (error) toast('Fehler: ' + error.message, 'err');
+  else { toast(`Bereich "${groupName}" gelöscht`); loadImages(); }
+}
+
+// ── Toolbar-Buttons ────────────────────────────────────────────
+$('#img-new-group-btn').addEventListener('click', createNewGroup);
+$('#img-new-standalone-btn').addEventListener('click', addStandaloneImage);
+$('#img-reload-btn').addEventListener('click', loadImages);
 
 /* ═══════════════════════════════════════════════════════════════════════════
    SEKTIONEN (site_sections)
