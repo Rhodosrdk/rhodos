@@ -971,7 +971,6 @@ async function replaceImageFile(row, file){
     const { error:dbErr } = await sb.from('site_images')
       .update({
         storage_path: path, public_url: publicUrl,
-        content_type: file.type || null,
         updated_at: new Date().toISOString(),
       })
       .eq('id', row.id);
@@ -1050,7 +1049,6 @@ async function uploadNewImage({ key, label, group_name, alt_text, file }){
     const { error:dbErr } = await sb.from('site_images').insert({
       key, label: label || key,
       storage_path: path, public_url: publicUrl,
-      content_type: file.type || null,
       alt_text, group_name: group_name || null,
       updated_at: new Date().toISOString(),
     });
