@@ -1363,18 +1363,24 @@
   function applyContent(content) {
     document.querySelectorAll('[data-content]').forEach(el => {
       const key = el.dataset.content;
-      const val = content[key];
-      if (val != null && val !== '') el.textContent = val;
+      if (key in content) {
+        const val = content[key];
+        el.textContent = (val == null) ? '' : val;
+      }
     });
     document.querySelectorAll('[data-content-html]').forEach(el => {
       const key = el.dataset.contentHtml;
-      const val = content[key];
-      if (val != null && val !== '') el.innerHTML = val;
+      if (key in content) {
+        const val = content[key];
+        el.innerHTML = (val == null) ? '' : val;
+      }
     });
     document.querySelectorAll('[data-content-attr]').forEach(el => {
       const key = el.dataset.contentAttr;
-      const val = content[key];
-      if (val != null && val !== '') el.setAttribute('content', val);
+      if (key in content) {
+        const val = content[key];
+        el.setAttribute('content', (val == null) ? '' : val);
+      }
     });
     // Telefon-Link
     const phoneEl = document.querySelector('[data-content-phone]');
