@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /admin.html
 Disallow: /_build/
-Sitemap: https://rhodos-grill.netlify.app/sitemap.xml
+Sitemap: https://rhodos-grill-rodenkirchen.de/sitemap.xml
