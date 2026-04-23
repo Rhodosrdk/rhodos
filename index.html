@@ -664,15 +664,6 @@
     /* ── REZENSIONEN (Famewall-Embed) ──────────────────── */
     #rezensionen { background: var(--surface); }
 
-    .famewall-wrapper {
-      width: 100%;
-      margin-top: var(--space-6);
-    }
-    .famewall-wrapper .famewall-embed {
-      width: 100%;
-      min-height: 300px;
-    }
-
     .reviews-note {
       margin-top: var(--space-8);
       text-align: center;
@@ -1325,10 +1316,8 @@
       <div class="section-rule"></div>
     </div>
 
-    <!-- Famewall Reviews Embed -->
-    <div class="famewall-wrapper reveal">
-      <div class="famewall-embed" data-src="rhodos" data-format="grid" style="width:100%;min-height:300px;"></div>
-    </div>
+    <div class="famewall-embed" data-src="rhodos" data-format="grid" style="width:100%;min-height:300px;"></div>
+    <script type="text/javascript" src="https://embed.famewall.io/frame.js" defer></script>
   </div>
 </section>
 
@@ -1916,7 +1905,5 @@
   })();
 </script>
 
-<!-- Famewall Reviews Embed -->
-<script type="text/javascript" src="https://embed.famewall.io/frame.js" defer></script>
 </body>
 </html>
