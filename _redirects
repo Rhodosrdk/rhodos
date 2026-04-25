@@ -1,0 +1,2 @@
+# Verhindert, dass interne Build-Dateien öffentlich erreichbar sind
+/_build/* /404.html 404
