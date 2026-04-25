@@ -1430,11 +1430,15 @@
         E-Mail: <a data-content-email="contact_email" href="mailto:info@example.de" style="color:var(--accent);">info@example.de</a>
       </p>
 
-      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Handelsregister</strong></p>
-      <p data-content-html="impressum_handelsregister">[Zuständiges Amtsgericht], HRB [Nummer]</p>
+      <div data-hide-if-empty="impressum_handelsregister">
+        <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Handelsregister</strong></p>
+        <p data-content-html="impressum_handelsregister">[Zuständiges Amtsgericht], HRB [Nummer]</p>
+      </div>
 
-      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Umsatzsteuer-Identifikationsnummer</strong></p>
-      <p data-content="impressum_ust_idnr">[USt-IdNr. eintragen]</p>
+      <div data-hide-if-empty="impressum_ust_idnr">
+        <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Umsatzsteuer-Identifikationsnummer</strong></p>
+        <p data-content="impressum_ust_idnr">[USt-IdNr. eintragen]</p>
+      </div>
 
       <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">Zuständige Aufsichtsbehörde</strong></p>
       <p data-content-html="impressum_aufsichtsbehoerde">Ordnungsamt der Stadt Köln<br>Willy-Brandt-Platz 2, 50679 Köln</p>
@@ -1470,30 +1474,34 @@
       <span data-content-html="impressum_firma_adresse">[Firmenname / Rechtsform]<br>[Straße und Hausnummer]<br>[PLZ Ort]</span><br>
       E-Mail: <a data-content-email="contact_email" href="mailto:info@example.de" style="color:var(--accent);">info@example.de</a><br>
       Telefon: <a data-content-phone href="tel:+492213511111" style="color:var(--accent);">0221 35 11 11</a></p>
+      <p style="margin-top:var(--space-3);">Wir sind gesetzlich nicht verpflichtet, einen Datenschutzbeauftragten zu benennen. Bei Fragen zum Datenschutz wenden Sie sich bitte an die oben genannten Kontaktdaten.</p>
 
       <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">2. SSL-/TLS-Verschlüsselung</strong></p>
       <p>Diese Seite nutzt aus Gründen der Sicherheit und zum Schutz der Übertragung vertraulicher Inhalte eine SSL-/TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers mit „https://" beginnt und das Schloss-Symbol angezeigt wird.</p>
 
       <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">3. Hosting (Netlify)</strong></p>
       <p>Diese Website wird gehostet bei Netlify, Inc., 44 Montgomery Street, Suite 300, San Francisco, CA 94104, USA. Beim Aufruf der Seite erhebt Netlify automatisch Server-Logfiles (IP-Adresse, Browsertyp und -version, verwendetes Betriebssystem, Referrer-URL, Hostname des zugreifenden Rechners, Uhrzeit der Anfrage). Diese Daten sind technisch erforderlich, um die Seite stabil und sicher auszuliefern. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem fehlerfreien Betrieb). Speicherdauer: maximal 30 Tage, danach automatische Löschung.</p>
-      <p style="margin-top:var(--space-3);">Da Netlify in den USA sitzt, kann eine Datenübertragung in ein Drittland stattfinden. Netlify ist unter dem EU-US Data Privacy Framework zertifiziert; auf dieser Grundlage besteht ein angemessenes Datenschutzniveau (Angemessenheitsbeschluss der EU-Kommission vom 10.07.2023). Datenschutzerklärung Netlify: <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener" style="color:var(--accent);">netlify.com/privacy</a></p>
+      <p style="margin-top:var(--space-3);">Da Netlify in den USA sitzt, kann eine Datenübertragung in ein Drittland stattfinden. Netlify ist unter dem EU-US Data Privacy Framework zertifiziert; auf dieser Grundlage besteht ein angemessenes Datenschutzniveau (Angemessenheitsbeschluss der EU-Kommission vom 10.07.2023). Mit Netlify wurde gemäß Art. 28 DSGVO ein Auftragsverarbeitungsvertrag geschlossen. Datenschutzerklärung Netlify: <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener" style="color:var(--accent);">netlify.com/privacy</a></p>
 
       <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">4. Datenbank & Inhalte (Supabase)</strong></p>
-      <p>Die Inhalte dieser Website (Speisekarte, Texte, Bilder, Öffnungszeiten) werden in einer Datenbank des Anbieters Supabase, Inc., 970 Toa Payoh North #07-04, Singapore 318992, gespeichert und beim Seitenaufruf abgefragt. Die Datenübertragung erfolgt verschlüsselt. Beim reinen Anzeigen der Seite werden keine personenbezogenen Daten in der Datenbank gespeichert. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer dynamisch verwalteten Website). Datenschutzerklärung Supabase: <a href="https://supabase.com/privacy" target="_blank" rel="noopener" style="color:var(--accent);">supabase.com/privacy</a></p>
+      <p>Die Inhalte dieser Website (Speisekarte, Texte, Bilder, Öffnungszeiten) werden in einer Datenbank des Anbieters Supabase, Inc., 970 Toa Payoh North #07-04, Singapore 318992, gespeichert und beim Seitenaufruf abgefragt. Die Datenübertragung erfolgt verschlüsselt. Beim reinen Anzeigen der Seite werden keine personenbezogenen Daten in der Datenbank gespeichert. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer dynamisch verwalteten Website). Mit Supabase wurde gemäß Art. 28 DSGVO ein Auftragsverarbeitungsvertrag geschlossen. Datenschutzerklärung Supabase: <a href="https://supabase.com/privacy" target="_blank" rel="noopener" style="color:var(--accent);">supabase.com/privacy</a></p>
 
       <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">5. Schriften (Bunny Fonts)</strong></p>
       <p>Diese Website verwendet Schriften von Bunny Fonts (bunny.net), einem Dienst der BunnyWay d.o.o., Slowenien. Die Fonts werden von EU-Servern geladen. Es werden keine personenbezogenen Daten an Dritte außerhalb der EU übermittelt. Datenschutzerklärung: <a href="https://bunny.net/privacy" target="_blank" rel="noopener" style="color:var(--accent);">bunny.net/privacy</a></p>
 
-      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">6. Famewall (Gästebewertungen)</strong></p>
+      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">6. Content-Delivery-Network (jsDelivr)</strong></p>
+      <p>Zur Auslieferung der für die Datenbankverbindung benötigten JavaScript-Bibliothek wird das öffentliche Content-Delivery-Network jsDelivr (Prospect One Piotr Banaszczyk, Polen) verwendet. Beim Aufruf der Seite kann Ihre IP-Adresse an jsDelivr und die im Hintergrund eingesetzten CDN-Anbieter (u. a. Cloudflare, Inc., USA, sowie Fastly, Inc., USA) übermittelt werden. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer schnellen und sicheren Auslieferung der Webseite). Datenschutzerklärung jsDelivr: <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" target="_blank" rel="noopener" style="color:var(--accent);">jsdelivr.com/privacy</a></p>
+
+      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">7. Famewall (Gästebewertungen)</strong></p>
       <p>Zur Darstellung von Gästebewertungen wird der Dienst Famewall (Famewall, Inc.) eingebunden. Beim Aufruf der Seite werden Inhalte von <strong>embed.famewall.io</strong> geladen, dabei kann Ihre IP-Adresse an Famewall übermittelt werden. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Darstellung aktueller Gästebewertungen). Datenschutzerklärung Famewall: <a href="https://famewall.io/privacy" target="_blank" rel="noopener" style="color:var(--accent);">famewall.io/privacy</a></p>
 
-      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">7. Cookies & lokale Speicherung</strong></p>
+      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">8. Cookies & lokale Speicherung</strong></p>
       <p>Diese Website setzt keine Tracking-Cookies und keine Cookies von Drittanbietern. Lediglich die Cookie-Einwilligung selbst wird in Ihrem Browser über die <em>localStorage</em>-Funktion lokal gespeichert (Speichername: „rhodos_cookie_v1"), damit der Hinweisbanner nicht bei jedem Seitenaufruf erneut erscheint. Diese Information verbleibt ausschließlich auf Ihrem Gerät und wird nicht an uns oder Dritte übertragen. Sie können diesen Eintrag jederzeit in Ihren Browser-Einstellungen löschen.</p>
 
-      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">8. Kontaktaufnahme</strong></p>
+      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">9. Kontaktaufnahme</strong></p>
       <p>Wenn Sie uns per E-Mail oder Telefon kontaktieren, werden Ihre Angaben (Name, Kontaktdaten, Inhalt der Anfrage) zum Zweck der Bearbeitung Ihrer Anfrage verarbeitet. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche bzw. vertragliche Maßnahmen) oder Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer effizienten Bearbeitung). Wir speichern Ihre Anfrage so lange, wie es zur Bearbeitung erforderlich ist; im Falle gesetzlicher Aufbewahrungsfristen (z.B. handels- oder steuerrechtlich) bis zu deren Ablauf.</p>
 
-      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">9. Ihre Rechte</strong></p>
+      <p style="margin-top:var(--space-6);"><strong style="color:var(--white);">10. Ihre Rechte</strong></p>
       <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Bei Fragen wenden Sie sich an: <a data-content-email="contact_email" href="mailto:info@example.de" style="color:var(--accent);">info@example.de</a></p>
       <p style="margin-top:var(--space-3);"><strong style="color:var(--white);">Widerspruchsrecht bei berechtigtem Interesse:</strong> Soweit wir Daten auf Grundlage eines berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO) verarbeiten, können Sie der Verarbeitung jederzeit aus Gründen, die sich aus Ihrer besonderen Situation ergeben, widersprechen. Den Widerspruch richten Sie bitte formlos an die oben genannte E-Mail-Adresse.</p>
       <p style="margin-top:var(--space-3);"><strong style="color:var(--white);">Beschwerderecht:</strong> Sie haben außerdem das Recht, sich bei der zuständigen Datenschutzaufsichtsbehörde zu beschweren. Zuständig ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf, <a href="https://www.ldi.nrw.de" target="_blank" rel="noopener" style="color:var(--accent);">www.ldi.nrw.de</a>.</p>
