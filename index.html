@@ -882,22 +882,22 @@
         font-size: var(--text-xs);
       }
       #hero {
-        min-height: 85vh;
-        padding: var(--space-16) var(--space-4);
+        min-height: 65vh;
+        padding: var(--space-12) var(--space-4);
       }
-      .hero-title { font-size: clamp(2.5rem, 18vw, 4.5rem); }
-      .hero-subtitle { font-size: clamp(1.75rem, 12vw, 2.5rem); }
+      .hero-title { font-size: clamp(2.25rem, 14vw, 3.75rem); }
+      .hero-subtitle { font-size: clamp(1.4rem, 9vw, 2rem); }
       .hero-cta { padding: var(--space-3) var(--space-5); font-size: var(--text-xs); }
-      section { padding: clamp(var(--space-10), 6vw, var(--space-16)) var(--space-4); }
+      section { padding: var(--space-10) var(--space-4); }
       .section-title { font-size: var(--text-xl); }
       .section-eyebrow { font-size: var(--text-xs); margin-bottom: var(--space-2); }
-      .section-rule { margin-bottom: var(--space-8); }
-      .team-grid { grid-template-columns: 1fr; gap: var(--space-5); }
-      .team-card { padding: var(--space-6); }
+      .section-rule { margin-bottom: var(--space-5); }
+      .team-grid { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+      .team-card { padding: var(--space-4); }
       .team-name { font-size: var(--text-sm); }
       .team-role { font-size: var(--text-xs); }
-      .gallery-grid { grid-template-columns: 1fr; gap: var(--space-4); }
-      .gallery-item.wide { grid-column: span 1; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+      .gallery-item.wide { grid-column: span 2; }
       .gallery-item.tall { grid-row: span 1; aspect-ratio: 4/3; }
       .menu-tabs {
         gap: var(--space-2);
@@ -922,8 +922,9 @@
       .menu-item-price { font-size: var(--text-base); }
       .menu-cat-header h3 { font-size: var(--text-base); }
       .kontakt-grid,
-      .hours-grid { grid-template-columns: 1fr; gap: var(--space-5); }
-      .info-item { padding: var(--space-4); }
+      .hours-grid { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+      .kein-lieferservice { grid-column: 1 / -1; }
+      .info-item { padding: var(--space-3); }
       .info-item h3 { font-size: var(--text-sm); }
       footer { padding: var(--space-6) var(--space-4); }
       footer h3 { font-size: var(--text-sm); }
@@ -959,22 +960,24 @@
         font-size: var(--text-xs);
       }
       #hero {
-        min-height: 80vh;
-        padding: var(--space-12) var(--space-3);
+        min-height: 60vh;
+        padding: var(--space-10) var(--space-3);
       }
-      .hero-rule { height: 40px; }
-      .hero-title { font-size: clamp(2rem, 16vw, 3.5rem); word-spacing: 100vw; }
-      .hero-subtitle { font-size: clamp(1.25rem, 10vw, 2rem); }
+      .hero-rule { height: 32px; }
+      .hero-title { font-size: clamp(1.75rem, 12vw, 3rem); word-spacing: 100vw; }
+      .hero-subtitle { font-size: clamp(1.1rem, 8vw, 1.75rem); }
       .hero-label { font-size: var(--text-xs); }
       .hero-address {
         font-size: var(--text-xs);
         word-break: break-word;
       }
+      section { padding: var(--space-8) var(--space-3); }
       .section-inner { max-width: 100%; padding: 0; }
-      .section-title { font-size: clamp(1.5rem, 5vw, 1.875rem); }
+      .section-title { font-size: clamp(1.4rem, 5vw, 1.75rem); }
       .section-eyebrow { font-size: 0.65rem; letter-spacing: 0.3em; }
-      .team-card { padding: var(--space-4); }
-      .team-avatar { width: 48px; height: 48px; }
+      .section-rule { margin-bottom: var(--space-4); }
+      .team-card { padding: var(--space-3); }
+      .team-avatar { width: 44px; height: 44px; }
       .team-name { font-size: var(--text-sm); }
       .team-role { font-size: 0.75rem; }
       .team-bio { font-size: var(--text-xs); }
@@ -991,8 +994,9 @@
       .menu-item-desc { font-size: 0.75rem; }
       .menu-item-price { font-size: var(--text-sm); }
       .tab-btn { padding: var(--space-2) var(--space-3); font-size: 0.7rem; letter-spacing: 0.08em; }
-      .hours-grid, .kontakt-grid { gap: var(--space-4); }
-      .info-item { padding: var(--space-3); }
+      .hours-grid, .kontakt-grid { gap: var(--space-2); grid-template-columns: 1fr 1fr; }
+      .kein-lieferservice { grid-column: 1 / -1; }
+      .info-item { padding: var(--space-2); }
       .info-item h3 { font-size: var(--text-xs); }
       .info-item p { font-size: var(--text-xs); }
       footer { padding: var(--space-4) var(--space-3); }
@@ -1203,41 +1207,7 @@
       <div class="gallery-item">
         <div class="gallery-placeholder">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#556b2f" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <span>Foto Platzhalter<br>Lammkotelett</span>
-        </div>
-      </div>
-
-      <!-- Reihe 3: klein + groß -->
-      <div class="gallery-item">
-        <div class="gallery-placeholder">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#556b2f" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <span>Foto Platzhalter<br>Tsatsiki &amp; Pita</span>
-        </div>
-      </div>
-      <div class="gallery-item wide">
-        <div class="gallery-placeholder">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#556b2f" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
           <span>Foto Platzhalter<br>Das Lokal von innen</span>
-        </div>
-      </div>
-
-      <!-- Reihe 4: drei gleich -->
-      <div class="gallery-item">
-        <div class="gallery-placeholder">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#556b2f" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <span>Foto Platzhalter<br>Pizza Gyros</span>
-        </div>
-      </div>
-      <div class="gallery-item">
-        <div class="gallery-placeholder">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#556b2f" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <span>Foto Platzhalter<br>Spanakopita</span>
-        </div>
-      </div>
-      <div class="gallery-item">
-        <div class="gallery-placeholder">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#556b2f" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          <span>Foto Platzhalter<br>Falafel-Teller</span>
         </div>
       </div>
 
