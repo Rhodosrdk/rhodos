@@ -922,7 +922,16 @@
       .menu-item-price { font-size: var(--text-base); }
       .menu-cat-header h3 { font-size: var(--text-base); }
       .kontakt-grid,
-      .hours-grid { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+      .hours-grid { grid-template-columns: 1fr; gap: var(--space-4); width: 100%; max-width: 100%; }
+      .hours-card { width: 100%; }
+      .hours-card-head { text-align: center; }
+      .hours-card-body { padding: var(--space-3) var(--space-6) var(--space-5); }
+      .hours-row { justify-content: space-between; padding: var(--space-3) var(--space-4); font-size: var(--text-base); }
+      .kontakt-grid > .reveal { width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .info-block { width: 100%; text-align: center; margin-bottom: var(--space-6); }
+      .info-label { text-align: center; }
+      .info-value { text-align: center; }
+      .map-btn { margin: 0 auto; }
       .kein-lieferservice { grid-column: 1 / -1; }
       .info-item { padding: var(--space-3); }
       .info-item h3 { font-size: var(--text-sm); }
@@ -994,7 +1003,16 @@
       .menu-item-desc { font-size: 0.75rem; }
       .menu-item-price { font-size: var(--text-sm); }
       .tab-btn { padding: var(--space-2) var(--space-3); font-size: 0.7rem; letter-spacing: 0.08em; }
-      .hours-grid, .kontakt-grid { gap: var(--space-2); grid-template-columns: 1fr 1fr; }
+      .hours-grid, .kontakt-grid { gap: var(--space-3); grid-template-columns: 1fr; width: 100%; max-width: 100%; }
+      .hours-card { width: 100%; }
+      .hours-card-head { text-align: center; }
+      .hours-card-body { padding: var(--space-2) var(--space-5) var(--space-4); }
+      .hours-row { justify-content: space-between; padding: var(--space-3) var(--space-3); font-size: var(--text-sm); }
+      .kontakt-grid > .reveal { width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .info-block { width: 100%; text-align: center; margin-bottom: var(--space-5); }
+      .info-label { text-align: center; }
+      .info-value { text-align: center; }
+      .map-btn { margin: 0 auto; }
       .kein-lieferservice { grid-column: 1 / -1; }
       .info-item { padding: var(--space-2); }
       .info-item h3 { font-size: var(--text-xs); }
