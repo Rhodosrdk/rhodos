@@ -7,23 +7,24 @@
 <title>Rhodos Grill — Admin</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='28'%3E%E2%9A%99%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <style>
-  /* ─────────────────────────────────────────────────
-     RESET + TOKENS
-     ───────────────────────────────────────────────── */
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   :root{
     --bg:#0f0f10;
     --panel:#18181a;
     --panel-2:#1f1f22;
+    --panel-3:#26262a;
     --border:#2a2a2e;
+    --border-2:#34343a;
     --text:#ececec;
     --text-dim:#a0a0a6;
+    --text-mute:#6e6e76;
     --accent:#556b2f;
     --accent-2:#6b8a3a;
     --danger:#c04a3e;
     --warn:#d4a23a;
     --ok:#4a9d5f;
-    --radius:8px;
+    --radius:10px;
+    --radius-sm:6px;
     --shadow:0 4px 20px rgba(0,0,0,.35);
     --font:"Inter","Work Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   }
@@ -37,15 +38,11 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ─────────────────────────────────────────────────
-     VIEWS
-     ───────────────────────────────────────────────── */
+  /* VIEWS */
   .view{display:none}
   .view.active{display:block}
 
-  /* ─────────────────────────────────────────────────
-     LOGIN
-     ───────────────────────────────────────────────── */
+  /* LOGIN */
   #login-view.active{
     display:flex;min-height:100vh;align-items:center;justify-content:center;
     padding:2rem;
@@ -59,36 +56,28 @@
     padding:2.5rem 2rem;
     box-shadow:var(--shadow);
   }
-  .login-card h1{
-    font-size:1.5rem;font-weight:600;margin-bottom:.25rem;
-  }
+  .login-card h1{font-size:1.5rem;font-weight:600;margin-bottom:.25rem}
   .login-card .sub{color:var(--text-dim);margin-bottom:2rem;font-size:.9rem}
   .login-card form{display:flex;flex-direction:column;gap:1rem}
   .login-card input{
     padding:.75rem 1rem;font-size:.95rem;
     background:var(--panel-2);
     border:1px solid var(--border);
-    border-radius:var(--radius);
-    color:var(--text);
-    font-family:inherit;
+    border-radius:var(--radius-sm);
+    color:var(--text);font-family:inherit;
   }
   .login-card input:focus{outline:none;border-color:var(--accent)}
   .login-card button{
     padding:.8rem;font-size:.95rem;font-weight:600;
     background:var(--accent);color:#fff;border:none;
-    border-radius:var(--radius);cursor:pointer;
+    border-radius:var(--radius-sm);cursor:pointer;
     transition:background .15s;
   }
   .login-card button:hover{background:var(--accent-2)}
   .login-card button:disabled{opacity:.5;cursor:not-allowed}
-  #login-error{
-    color:var(--danger);font-size:.85rem;margin-top:.25rem;
-    min-height:1.2em;
-  }
+  #login-error{color:var(--danger);font-size:.85rem;margin-top:.25rem;min-height:1.2em}
 
-  /* ─────────────────────────────────────────────────
-     DASHBOARD LAYOUT
-     ───────────────────────────────────────────────── */
+  /* DASHBOARD */
   #dashboard-view.active{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
 
   aside.sidebar{
@@ -98,88 +87,87 @@
     display:flex;flex-direction:column;
     position:sticky;top:0;height:100vh;
   }
-  aside.sidebar .brand{
-    font-size:1rem;font-weight:700;margin-bottom:.25rem;
-    letter-spacing:.5px;
-  }
+  aside.sidebar .brand{font-size:1rem;font-weight:700;margin-bottom:.25rem;letter-spacing:.5px}
   aside.sidebar .brand-sub{color:var(--text-dim);font-size:.75rem;margin-bottom:1.75rem}
   aside.sidebar nav{display:flex;flex-direction:column;gap:.15rem;flex:1}
   aside.sidebar nav button{
-    text-align:left;padding:.6rem .75rem;
+    text-align:left;padding:.65rem .8rem;
     background:transparent;border:none;color:var(--text-dim);
-    cursor:pointer;border-radius:var(--radius);
+    cursor:pointer;border-radius:var(--radius-sm);
     font-family:inherit;font-size:.9rem;
     transition:all .15s;
+    display:flex;align-items:center;gap:.5rem;
   }
   aside.sidebar nav button:hover{background:var(--panel-2);color:var(--text)}
-  aside.sidebar nav button.active{
-    background:var(--accent);color:#fff;font-weight:500;
+  aside.sidebar nav button.active{background:var(--accent);color:#fff;font-weight:500}
+  aside.sidebar .preview-link{
+    margin-top:.75rem;padding:.55rem .8rem;
+    background:var(--panel-2);border:1px solid var(--border);
+    color:var(--text-dim);
+    border-radius:var(--radius-sm);
+    font-size:.8rem;text-decoration:none;text-align:center;
+    transition:all .15s;
   }
+  aside.sidebar .preview-link:hover{color:var(--text);border-color:var(--accent)}
   aside.sidebar .logout{
-    margin-top:auto;
-    padding:.6rem .75rem;
+    margin-top:.5rem;padding:.55rem .8rem;
     background:transparent;border:1px solid var(--border);
     color:var(--text-dim);
-    border-radius:var(--radius);cursor:pointer;
-    font-family:inherit;font-size:.85rem;
+    border-radius:var(--radius-sm);cursor:pointer;
+    font-family:inherit;font-size:.8rem;
     transition:all .15s;
   }
   aside.sidebar .logout:hover{border-color:var(--danger);color:var(--danger)}
 
   main.content{
-    padding:2rem 2.5rem;
-    overflow-y:auto;
-    max-width:100%;
+    padding:2rem 2.5rem 4rem;
+    overflow-y:auto;max-width:100%;
   }
-  main.content h2{
-    font-size:1.5rem;font-weight:600;margin-bottom:.5rem;
+  main.content > .panel-head{
+    margin-bottom:1.5rem;padding-bottom:1.25rem;
+    border-bottom:1px solid var(--border);
   }
-  main.content .panel-desc{
-    color:var(--text-dim);margin-bottom:1.5rem;font-size:.9rem;max-width:60ch;
-  }
+  main.content h2{font-size:1.5rem;font-weight:600;margin-bottom:.4rem}
+  main.content .panel-desc{color:var(--text-dim);font-size:.9rem;max-width:65ch;line-height:1.6}
   .panel{display:none}
   .panel.active{display:block}
 
-  /* ─────────────────────────────────────────────────
-     FORMS, TABLES, CARDS
-     ───────────────────────────────────────────────── */
-  .card{
+  /* SECTION CARDS (große Gruppierung pro Website-Bereich) */
+  .section-card{
     background:var(--panel);
     border:1px solid var(--border);
     border-radius:var(--radius);
-    padding:1.25rem;
-    margin-bottom:1rem;
+    margin-bottom:1.25rem;
+    overflow:hidden;
   }
-  .card-header{
-    display:flex;justify-content:space-between;align-items:center;
-    margin-bottom:1rem;gap:1rem;flex-wrap:wrap;
+  .section-card-head{
+    padding:1rem 1.25rem;
+    border-bottom:1px solid var(--border);
+    background:var(--panel-2);
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;flex-wrap:wrap;
   }
-  .card-header h3{font-size:1rem;font-weight:600}
-  .card-header .actions{display:flex;gap:.5rem}
+  .section-card-head .titlebar{display:flex;align-items:center;gap:.6rem}
+  .section-card-head .icon{font-size:1.1rem}
+  .section-card-head h3{font-size:1.05rem;font-weight:600}
+  .section-card-head .hint{font-size:.8rem;color:var(--text-dim);margin-left:.4rem}
+  .section-card-body{padding:1.25rem}
 
-  input[type="text"],
-  input[type="email"],
-  input[type="password"],
-  input[type="number"],
-  input[type="url"],
-  input[type="color"],
-  select,
-  textarea{
+  /* FIELDS */
+  input[type="text"],input[type="email"],input[type="password"],
+  input[type="number"],input[type="url"],input[type="color"],input[type="tel"],
+  select,textarea{
     width:100%;
     padding:.55rem .75rem;font-size:.9rem;
     background:var(--panel-2);
     border:1px solid var(--border);
-    border-radius:var(--radius);
-    color:var(--text);
-    font-family:inherit;
+    border-radius:var(--radius-sm);
+    color:var(--text);font-family:inherit;
   }
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
-  textarea{resize:vertical;min-height:70px;line-height:1.5}
-  input[type="color"]{padding:2px;height:38px;cursor:pointer}
-  label{
-    display:block;font-size:.8rem;color:var(--text-dim);
-    margin-bottom:.3rem;font-weight:500;
-  }
+  textarea{resize:vertical;min-height:80px;line-height:1.55}
+  input[type="color"]{padding:2px;height:38px;cursor:pointer;width:60px}
+  label{display:block;font-size:.8rem;color:var(--text-dim);margin-bottom:.3rem;font-weight:500}
   .row{display:flex;gap:1rem;margin-bottom:1rem}
   .row > *{flex:1}
   .row.tight{gap:.5rem}
@@ -187,197 +175,217 @@
   .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
   @media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
 
-  /* Buttons */
-  .btn{
-    display:inline-flex;align-items:center;gap:.4rem;
-    padding:.5rem .9rem;font-size:.85rem;font-weight:500;
-    background:var(--panel-2);border:1px solid var(--border);
-    color:var(--text);border-radius:var(--radius);
-    cursor:pointer;font-family:inherit;
-    transition:all .15s;
+  /* FELD (ein einzelnes Text-Feld) */
+  .field{margin-bottom:1rem}
+  .field:last-child{margin-bottom:0}
+  .field-head{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;margin-bottom:.4rem;
   }
-  .btn:hover{background:var(--border);border-color:var(--text-dim)}
+  .field-label{font-size:.85rem;font-weight:500;color:var(--text)}
+  .field-help{font-size:.75rem;color:var(--text-mute)}
+  .field-saved{
+    font-size:.75rem;color:var(--ok);opacity:0;
+    transition:opacity .2s;
+  }
+  .field-saved.show{opacity:1}
+  .field input,.field textarea{
+    transition:border-color .15s, background .15s;
+  }
+  .field.dirty input,.field.dirty textarea{
+    border-color:var(--warn);
+  }
+
+  /* BUTTONS */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    padding:.55rem 1rem;font-size:.85rem;font-weight:500;
+    background:var(--panel-2);border:1px solid var(--border);
+    color:var(--text);border-radius:var(--radius-sm);
+    cursor:pointer;font-family:inherit;
+    transition:all .15s;white-space:nowrap;
+  }
+  .btn:hover{background:var(--panel-3);border-color:var(--text-dim)}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
   .btn.primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
   .btn.danger{color:var(--danger);border-color:rgba(192,74,62,.3)}
   .btn.danger:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
-  .btn.sm{padding:.3rem .6rem;font-size:.75rem}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--text-dim)}
+  .btn.ghost:hover{background:var(--panel-2);color:var(--text)}
+  .btn.sm{padding:.35rem .7rem;font-size:.78rem}
+  .btn.full{width:100%}
   .btn:disabled{opacity:.5;cursor:not-allowed}
 
-  /* Item list */
-  .item{
-    background:var(--panel);border:1px solid var(--border);
-    border-radius:var(--radius);padding:1rem;margin-bottom:.75rem;
+  /* SAVE BAR (sticky am unteren Rand wenn ungespeicherte Änderungen) */
+  .save-bar{
+    position:sticky;bottom:0;left:0;right:0;
+    margin:1.5rem -2.5rem -4rem;
+    padding:.85rem 2.5rem;
+    background:rgba(24,24,26,.95);
+    backdrop-filter:blur(8px);
+    border-top:1px solid var(--border-2);
+    display:none;
+    align-items:center;justify-content:space-between;
+    gap:1rem;z-index:5;
   }
-  .item-header{
-    display:flex;justify-content:space-between;align-items:center;
-    gap:1rem;margin-bottom:.5rem;
-  }
-  .item-key{
-    font-family:"SF Mono","Menlo",monospace;
-    font-size:.75rem;color:var(--text-dim);
-    background:var(--bg);padding:.15rem .45rem;border-radius:4px;
-  }
-  .item-label{font-weight:500;font-size:.95rem}
-  .item-actions{display:flex;gap:.4rem}
+  .save-bar.show{display:flex}
+  .save-bar .info{color:var(--text-dim);font-size:.85rem}
+  .save-bar .actions{display:flex;gap:.5rem}
 
-  /* Toggle switch */
-  .switch{position:relative;display:inline-block;width:40px;height:22px;cursor:pointer}
+  /* IMAGE SLOT CARD */
+  .img-slot-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:1.25rem;
+  }
+  .img-slot{
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .img-slot-preview{
+    aspect-ratio:4/3;background:#000;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;position:relative;
+    border-bottom:1px solid var(--border);
+  }
+  .img-slot-preview img,.img-slot-preview video{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .img-slot-preview.empty{
+    background:repeating-linear-gradient(45deg,#1a1a1d,#1a1a1d 10px,#1f1f22 10px,#1f1f22 20px);
+    color:var(--text-mute);font-size:.8rem;
+    flex-direction:column;gap:.4rem;
+    cursor:pointer;
+    transition:background .2s;
+  }
+  .img-slot-preview.empty:hover{
+    background:repeating-linear-gradient(45deg,#202023,#202023 10px,#26262a 10px,#26262a 20px);
+    color:var(--accent-2);
+  }
+  .img-slot-preview.empty .ph-icon{
+    font-size:2.2rem;opacity:.55;
+  }
+  .img-slot-preview.has-image{cursor:zoom-in}
+  .img-slot-body{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.65rem;flex:1}
+  .img-slot-name{
+    font-size:.95rem;font-weight:600;color:var(--text);
+    margin:0;line-height:1.3;
+  }
+  .img-slot-where{
+    font-size:.75rem;color:var(--text-mute);
+    line-height:1.4;
+  }
+  .img-slot-alt input{font-size:.8rem;padding:.4rem .55rem}
+  .img-slot-alt label{font-size:.7rem;margin-bottom:.2rem}
+  .img-slot-actions{
+    display:flex;gap:.4rem;margin-top:auto;
+  }
+  .img-slot-actions .btn{flex:1;padding:.45rem .5rem;font-size:.78rem}
+
+  /* "Logo hat besondere runde Vorschau" */
+  .img-slot.logo-slot .img-slot-preview{
+    aspect-ratio:1/1;
+    background:#fff;
+    background-image:repeating-linear-gradient(45deg,#f3f3f3,#f3f3f3 10px,#fff 10px,#fff 20px);
+  }
+  .img-slot.logo-slot .img-slot-preview img{object-fit:contain;padding:1rem}
+  .img-slot.favicon-slot .img-slot-preview{
+    aspect-ratio:1/1;
+    background:#fff;
+    background-image:repeating-linear-gradient(45deg,#f3f3f3,#f3f3f3 10px,#fff 10px,#fff 20px);
+    max-width:140px;margin:0 auto;
+  }
+  .img-slot.favicon-slot .img-slot-preview img{object-fit:contain;padding:.6rem}
+
+  /* TOGGLE SWITCH */
+  .switch{position:relative;display:inline-block;width:42px;height:24px;cursor:pointer;flex-shrink:0}
   .switch input{opacity:0;width:0;height:0}
-  .switch .slider{
-    position:absolute;inset:0;background:var(--border);
-    border-radius:22px;transition:.15s;
-  }
-  .switch .slider::before{
-    content:"";position:absolute;width:16px;height:16px;
-    left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s;
-  }
+  .switch .slider{position:absolute;inset:0;background:var(--border);border-radius:22px;transition:.15s}
+  .switch .slider::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s}
   .switch input:checked + .slider{background:var(--accent)}
   .switch input:checked + .slider::before{transform:translateX(18px)}
 
-  /* Logo card */
-  .logo-card{
-    background:var(--panel);border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:1.25rem;margin-bottom:1.5rem;
-    display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;
+  /* SECTION VISIBILITY */
+  .section-visibility-row{
+    display:flex;align-items:center;gap:1rem;
+    padding:.85rem 1rem;
+    background:var(--panel-2);border:1px solid var(--border);
+    border-radius:var(--radius-sm);margin-bottom:.5rem;
   }
-  .logo-preview{
-    width:120px;height:120px;
-    border-radius:50%;
-    background:var(--panel-2);
-    border:2px dashed var(--border);
-    display:flex;align-items:center;justify-content:center;
-    overflow:hidden;flex-shrink:0;
-  }
-  .logo-preview img{
-    width:100%;height:100%;object-fit:cover;display:block;
-  }
-  .logo-preview.has-logo{border-style:solid;border-color:var(--accent)}
-  .logo-placeholder{
-    font-size:.75rem;color:var(--text-dim);text-align:center;padding:.5rem;
-  }
-  .logo-info{flex:1;min-width:240px}
-  .logo-info h3{font-size:1.05rem;font-weight:600;margin-bottom:.4rem}
-  .logo-info p{font-size:.85rem;color:var(--text-dim);margin-bottom:.85rem;line-height:1.5}
-  .logo-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+  .section-visibility-row .info{flex:1;min-width:0}
+  .section-visibility-row .info-name{font-weight:500;font-size:.95rem;margin-bottom:.1rem}
+  .section-visibility-row .info-help{font-size:.75rem;color:var(--text-mute)}
 
-  /* Image toolbar */
-  .img-toolbar{
-    display:flex;gap:.5rem;flex-wrap:wrap;
-    margin-bottom:1.5rem;
-  }
-  .img-toolbar #img-reload-btn{margin-left:auto}
-
-  /* Image groups */
-  .img-group-section{
+  /* MENU */
+  .menu-cat-card{
     background:var(--panel);
     border:1px solid var(--border);
     border-radius:var(--radius);
-    padding:1rem 1.25rem 1.25rem;
     margin-bottom:1.25rem;
   }
-  .img-group-header{
-    display:flex;align-items:center;justify-content:space-between;
-    gap:1rem;flex-wrap:wrap;
-    padding-bottom:.85rem;margin-bottom:1rem;
+  .menu-cat-head{
+    padding:.85rem 1rem;
     border-bottom:1px solid var(--border);
-  }
-  .img-group-title{
-    display:flex;align-items:baseline;gap:.6rem;
-  }
-  .img-group-title .name{
-    font-size:1.05rem;font-weight:600;
-  }
-  .img-group-title .count{
-    font-size:.75rem;color:var(--text-dim);
-    background:var(--panel-2);padding:.1rem .5rem;border-radius:10px;
-  }
-  .img-group-actions{display:flex;gap:.5rem;flex-wrap:wrap}
-
-  /* Image grid */
-  .img-grid{
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-    gap:1rem;
-  }
-  .img-card{
-    background:var(--panel-2);border:1px solid var(--border);
-    border-radius:var(--radius);overflow:hidden;
-    display:flex;flex-direction:column;
-    transition:border-color .15s, transform .15s;
-  }
-  .img-card:hover{border-color:var(--text-dim)}
-  .img-thumb{
-    aspect-ratio:4/3;background:#000;display:flex;
-    align-items:center;justify-content:center;
-    color:var(--text-dim);font-size:.75rem;
-    overflow:hidden;position:relative;
-  }
-  .img-thumb img,.img-thumb video{
-    width:100%;height:100%;object-fit:cover;display:block;
-  }
-  .img-thumb .empty-icon{
-    font-size:2rem;opacity:.4;
-  }
-  .img-thumb-overlay{
-    position:absolute;inset:0;
-    background:rgba(0,0,0,.55);
-    display:flex;align-items:center;justify-content:center;
-    opacity:0;transition:opacity .15s;
-    font-size:.8rem;font-weight:500;color:#fff;
-    letter-spacing:.5px;text-transform:uppercase;
-    pointer-events:none;
-  }
-  .img-card:hover .img-thumb-overlay{opacity:1}
-  .img-body{padding:.85rem .9rem;flex:1;display:flex;flex-direction:column;gap:.5rem}
-  .img-body .label{font-size:.9rem;font-weight:600;margin:0;color:var(--text)}
-  .img-body .key{
-    font-family:"SF Mono",monospace;font-size:.7rem;color:var(--text-dim);
-    background:var(--bg);padding:.15rem .4rem;border-radius:4px;
-    align-self:flex-start;word-break:break-all;
-  }
-  .img-body input[type="text"]{font-size:.8rem;padding:.4rem .55rem}
-  .img-actions{
-    display:grid;grid-template-columns:1fr 1fr;gap:.4rem;
-    margin-top:.3rem;
-  }
-  .img-actions .btn{justify-content:center;padding:.4rem .5rem;font-size:.75rem}
-  .img-actions .btn.full{grid-column:1 / -1}
-
-  /* "Foto hinzufügen" placeholder card */
-  .img-add-card{
     background:var(--panel-2);
-    border:2px dashed var(--border);
-    border-radius:var(--radius);
-    aspect-ratio:auto;min-height:240px;
-    display:flex;align-items:center;justify-content:center;
-    flex-direction:column;gap:.5rem;
-    color:var(--text-dim);font-size:.85rem;
-    cursor:pointer;transition:all .15s;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:.75rem;flex-wrap:wrap;
   }
-  .img-add-card:hover{
-    border-color:var(--accent);color:var(--accent);
-    background:rgba(85,107,47,.05);
+  .menu-cat-head input[data-cat-name]{
+    flex:1;min-width:200px;
+    font-weight:600;font-size:1rem;
   }
-  .img-add-card .plus{font-size:2rem;line-height:1;font-weight:300}
+  .menu-cat-body{padding:1rem 1.25rem 1.25rem}
+  .menu-item-card{
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    padding:.8rem 1rem;margin-bottom:.7rem;
+  }
+  .menu-item-row{
+    display:grid;
+    grid-template-columns:1fr 90px 130px auto;
+    gap:.5rem;align-items:center;
+  }
+  .menu-item-row input{font-size:.85rem;padding:.4rem .55rem}
+  @media(max-width:700px){
+    .menu-item-row{grid-template-columns:1fr;gap:.35rem}
+  }
+  .menu-item-extra{margin-top:.5rem}
+  .variants-toggle{
+    display:flex;align-items:center;gap:.5rem;font-size:.8rem;
+    color:var(--text-dim);margin-top:.5rem;cursor:pointer;
+  }
+  .variants-toggle input{width:auto}
 
-  /* Empty state */
-  .img-empty{
-    text-align:center;padding:3rem 1rem;
-    color:var(--text-dim);
-    border:2px dashed var(--border);
-    border-radius:var(--radius);
+  /* ALLERGENS */
+  .alg-row{
+    display:grid;grid-template-columns:70px 1fr 2fr auto;gap:.5rem;align-items:center;
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    padding:.6rem .8rem;margin-bottom:.5rem;
   }
-  .img-empty .icon{font-size:2.5rem;margin-bottom:.5rem;opacity:.4}
+  @media(max-width:700px){.alg-row{grid-template-columns:1fr}}
 
-  /* Toast */
-  #toast{
-    position:fixed;bottom:1.5rem;right:1.5rem;z-index:100;
-    display:flex;flex-direction:column;gap:.5rem;
-    pointer-events:none;
+  /* DESIGN */
+  .design-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+  .design-card{
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    padding:1rem;
   }
+  .design-card .label-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem}
+  .design-card .label{font-size:.85rem;font-weight:500;color:var(--text)}
+  .design-card .help{font-size:.75rem;color:var(--text-mute);margin-bottom:.6rem}
+  .design-color-row{display:flex;gap:.5rem;align-items:center}
+
+  /* TOAST */
+  #toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:100;display:flex;flex-direction:column;gap:.5rem;pointer-events:none}
   .toast{
-    padding:.75rem 1.15rem;border-radius:var(--radius);
+    padding:.75rem 1.15rem;border-radius:var(--radius-sm);
     background:var(--panel);border:1px solid var(--border);
     box-shadow:var(--shadow);font-size:.85rem;
     min-width:220px;max-width:380px;
@@ -389,50 +397,64 @@
   .toast.err{border-left:3px solid var(--danger)}
   .toast.info{border-left:3px solid var(--warn)}
 
-  /* Loading / empty */
+  /* STATES */
   .loading{color:var(--text-dim);padding:2rem;text-align:center;font-size:.9rem}
-  .empty{color:var(--text-dim);padding:1.5rem;text-align:center;font-size:.85rem;border:1px dashed var(--border);border-radius:var(--radius)}
-
-  /* Group header */
-  .group-title{
-    font-size:.75rem;text-transform:uppercase;letter-spacing:1px;
-    color:var(--text-dim);margin:1.5rem 0 .75rem;font-weight:600;
-  }
-  .group-title:first-child{margin-top:0}
-
-  /* Menu item sub-list */
-  .menu-items-list{margin-top:.75rem;padding-left:1rem;border-left:2px solid var(--border)}
-  .menu-item-row{
-    display:grid;
-    grid-template-columns:1fr 90px 120px 60px;
-    gap:.5rem;align-items:center;
-    padding:.4rem 0;
-  }
-  .menu-item-row input{font-size:.85rem;padding:.4rem .55rem}
-  @media(max-width:700px){
-    .menu-item-row{grid-template-columns:1fr;gap:.25rem}
+  .empty-card{
+    color:var(--text-dim);padding:2rem 1.5rem;text-align:center;font-size:.85rem;
+    border:1px dashed var(--border);border-radius:var(--radius);
   }
 
-  /* Mobile responsive */
+  /* "Andere Bilder" – Aufräum-Sektion */
+  .orphan-list{
+    background:var(--panel-2);border:1px solid var(--border);
+    border-radius:var(--radius);padding:1rem;margin-top:1rem;
+  }
+  .orphan-list h4{font-size:.85rem;color:var(--warn);margin-bottom:.4rem;font-weight:600}
+  .orphan-list .desc{font-size:.78rem;color:var(--text-dim);margin-bottom:.85rem}
+  .orphan-row{
+    display:flex;align-items:center;gap:.75rem;
+    padding:.5rem 0;border-bottom:1px solid var(--border);
+  }
+  .orphan-row:last-child{border-bottom:none}
+  .orphan-thumb{
+    width:48px;height:48px;border-radius:6px;background:#000;
+    overflow:hidden;flex-shrink:0;
+  }
+  .orphan-thumb img{width:100%;height:100%;object-fit:cover}
+  .orphan-info{flex:1;min-width:0;font-size:.8rem}
+  .orphan-info .key{font-family:"SF Mono",monospace;color:var(--text-mute);font-size:.72rem}
+
+  /* MOBILE */
   @media(max-width:800px){
     #dashboard-view.active{grid-template-columns:1fr}
     aside.sidebar{position:relative;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.25rem;padding:1rem}
     aside.sidebar .brand,aside.sidebar .brand-sub{width:100%}
-    aside.sidebar nav{flex-direction:row;flex-wrap:wrap;flex:initial}
-    aside.sidebar .logout{margin-left:auto;margin-top:0}
-    main.content{padding:1.25rem}
+    aside.sidebar nav{flex-direction:row;flex-wrap:wrap;flex:initial;width:100%}
+    aside.sidebar nav button{flex:1;min-width:120px;justify-content:center}
+    aside.sidebar .preview-link,aside.sidebar .logout{flex:1;margin-top:.5rem}
+    main.content{padding:1.25rem 1rem 4rem}
+    .save-bar{margin:1.5rem -1rem -4rem;padding:.85rem 1rem}
   }
 
-  /* Config warning */
   .config-warning{
     background:var(--warn);color:#000;padding:.75rem 1rem;
     font-size:.85rem;text-align:center;
   }
+
+  /* Lightbox */
+  .lightbox{
+    position:fixed;inset:0;z-index:200;
+    background:rgba(0,0,0,.92);
+    display:none;align-items:center;justify-content:center;
+    padding:2rem;cursor:zoom-out;
+  }
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;object-fit:contain}
 </style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════ LOGIN VIEW ══════════════════════════════ -->
+<!-- ═══════════════ LOGIN ═══════════════ -->
 <div id="login-view" class="view active">
   <div class="login-card">
     <h1>Rhodos Admin</h1>
@@ -452,151 +474,154 @@
   </div>
 </div>
 
-<!-- ═══════════════════════════════ DASHBOARD VIEW ══════════════════════════ -->
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
 <div id="dashboard-view" class="view">
   <aside class="sidebar">
     <div class="brand">Rhodos Admin</div>
     <div class="brand-sub" id="admin-email">—</div>
     <nav>
-      <button data-tab="content" class="active">📝 Inhalte</button>
-      <button data-tab="design">🎨 Design</button>
-      <button data-tab="images">🖼️ Bilder &amp; Medien</button>
-      <button data-tab="sections">👁️ Sektionen</button>
-      <button data-tab="menu">🍽️ Speisekarte</button>
-      <button data-tab="allergens">⚠️ Allergene</button>
+      <button data-tab="texts" class="active"><span>📝</span> Texte</button>
+      <button data-tab="images"><span>🖼️</span> Bilder</button>
+      <button data-tab="menu"><span>🍽️</span> Speisekarte</button>
+      <button data-tab="allergens"><span>⚠️</span> Allergene</button>
+      <button data-tab="visibility"><span>👁️</span> Sichtbarkeit</button>
+      <button data-tab="design"><span>🎨</span> Design</button>
     </nav>
+    <a href="index.html" target="_blank" class="preview-link">↗ Live-Seite ansehen</a>
     <button class="logout" id="logout-btn">Abmelden</button>
   </aside>
 
   <main class="content">
 
-    <!-- ─── INHALTE ─── -->
-    <section class="panel active" id="panel-content">
-      <h2>Inhalte</h2>
-      <p class="panel-desc">Alle Texte der Website (Hero, Über uns, Öffnungszeiten, Kontakt, Footer &hellip;). Änderungen werden sofort nach dem Speichern auf der Live-Seite angezeigt.</p>
-      <div id="content-list" class="loading">Lade Inhalte…</div>
+    <!-- ═══════════ TEXTE ═══════════ -->
+    <section class="panel active" id="panel-texts">
+      <div class="panel-head">
+        <h2>📝 Texte</h2>
+        <p class="panel-desc">Alle Texte der Website – sortiert nach Bereichen wie sie auf der Seite vorkommen. Klicke auf <strong>Speichern</strong> oder nutze die Leiste unten, um alle Änderungen auf einmal zu sichern.</p>
+      </div>
+      <div id="texts-list" class="loading">Lade Texte…</div>
+      <div class="save-bar" id="texts-savebar">
+        <div class="info"><span id="texts-dirty-count">0</span> ungespeicherte Änderung(en)</div>
+        <div class="actions">
+          <button class="btn ghost" id="texts-discard">Verwerfen</button>
+          <button class="btn primary" id="texts-save-all">Alle speichern</button>
+        </div>
+      </div>
     </section>
 
-    <!-- ─── DESIGN ─── -->
-    <section class="panel" id="panel-design">
-      <h2>Design</h2>
-      <p class="panel-desc">Farben, Schriftgrößen und weitere Design-Einstellungen. Farben werden als Hex-Code eingegeben (z.B. <code>#556b2f</code>).</p>
-      <div id="design-list" class="loading">Lade Einstellungen…</div>
-    </section>
-
-    <!-- ─── BILDER ─── -->
+    <!-- ═══════════ BILDER ═══════════ -->
     <section class="panel" id="panel-images">
-      <h2>Bilder &amp; Medien</h2>
-      <p class="panel-desc">Bilder &amp; Videos sind nach Bereichen sortiert (z.B. Hero, Galerie, Team). Du kannst jedes einzelne Bild ersetzen oder löschen, neue Bilder zu einem Bereich hinzufügen oder einen komplett neuen Bereich anlegen.</p>
-
-      <!-- Dediziertes Logo-Feld -->
-      <div class="logo-card">
-        <div class="logo-preview" id="logo-preview">
-          <span class="logo-placeholder">Kein Logo</span>
-        </div>
-        <div class="logo-info">
-          <h3>Restaurant-Logo</h3>
-          <p>Erscheint oben links in der Navigation und unten im Footer als rundes Icon. Empfohlen: quadratisches PNG mit transparentem Hintergrund, mind. 200×200 px.</p>
-          <div class="logo-actions">
-            <button class="btn primary" id="logo-upload-btn">Logo hochladen</button>
-            <button class="btn danger" id="logo-remove-btn" style="display:none">Logo entfernen</button>
-          </div>
-        </div>
+      <div class="panel-head">
+        <h2>🖼️ Bilder</h2>
+        <p class="panel-desc">Jeder Slot zeigt genau eine Stelle auf der Website. Klicke auf einen leeren Platzhalter oder den Button <strong>Bild hochladen</strong>, um ein Foto hinzuzufügen. Bilder kannst du jederzeit ersetzen oder entfernen.</p>
       </div>
-
-      <div class="img-toolbar">
-        <button class="btn primary" id="img-new-group-btn">+ Neuer Bereich</button>
-        <button class="btn" id="img-new-standalone-btn">+ Einzelbild (kein Bereich)</button>
-        <button class="btn" id="img-reload-btn" title="Liste neu laden">↻</button>
-      </div>
-
-      <!-- Versteckter File-Input – wird programmatisch ausgelöst -->
       <input type="file" id="img-hidden-file" accept="image/*,video/*" style="display:none">
-
       <div id="images-list" class="loading">Lade Bilder…</div>
     </section>
 
-    <!-- ─── SEKTIONEN ─── -->
-    <section class="panel" id="panel-sections">
-      <h2>Sektionen</h2>
-      <p class="panel-desc">Einzelne Seitenbereiche (Einblicke-Galerie, Team, Bewertungen, …) temporär ausblenden oder wieder einblenden, ohne etwas aus der Datenbank zu löschen.</p>
-      <div id="sections-list" class="loading">Lade Sektionen…</div>
-    </section>
-
-    <!-- ─── SPEISEKARTE ─── -->
+    <!-- ═══════════ SPEISEKARTE ═══════════ -->
     <section class="panel" id="panel-menu">
-      <h2>Speisekarte</h2>
-      <p class="panel-desc">Kategorien (Gyros, Fleisch, Salate &hellip;) und die dazugehörigen Gerichte. Ein Gericht kann <em>einen</em> Preis haben, oder <em>mehrere</em> Varianten (z.B. klein/groß) als JSON.</p>
-      <div class="card">
-        <div class="card-header">
-          <h3>Neue Kategorie anlegen</h3>
+      <div class="panel-head">
+        <h2>🍽️ Speisekarte</h2>
+        <p class="panel-desc">Kategorien (Gyros, Fleisch, Salate …) und ihre Gerichte. Ein Gericht hat entweder einen festen Preis oder mehrere Varianten (z. B. klein/groß).</p>
+      </div>
+      <div class="section-card">
+        <div class="section-card-head">
+          <div class="titlebar"><span class="icon">➕</span><h3>Neue Kategorie anlegen</h3></div>
         </div>
-        <div class="grid-3">
-          <div>
-            <label for="cat-slug">Slug (für URL/Tab, keine Umlaute)</label>
-            <input type="text" id="cat-slug" placeholder="z.B. fisch">
-          </div>
-          <div>
-            <label for="cat-name">Anzeigename</label>
-            <input type="text" id="cat-name" placeholder="z.B. Fisch &amp; Meeresfrüchte">
-          </div>
-          <div style="display:flex;align-items:flex-end">
-            <button class="btn primary" id="cat-add-btn" style="width:100%">Kategorie hinzufügen</button>
+        <div class="section-card-body">
+          <div class="grid-3">
+            <div>
+              <label for="cat-slug">Slug (URL, ohne Umlaute)</label>
+              <input type="text" id="cat-slug" placeholder="z. B. fisch">
+            </div>
+            <div>
+              <label for="cat-name">Anzeigename</label>
+              <input type="text" id="cat-name" placeholder="z. B. Fisch &amp; Meeresfrüchte">
+            </div>
+            <div style="display:flex;align-items:flex-end">
+              <button class="btn primary full" id="cat-add-btn">Kategorie hinzufügen</button>
+            </div>
           </div>
         </div>
       </div>
       <div id="menu-list" class="loading">Lade Speisekarte…</div>
     </section>
 
-    <!-- ─── ALLERGENE ─── -->
+    <!-- ═══════════ ALLERGENE ═══════════ -->
     <section class="panel" id="panel-allergens">
-      <h2>Allergene &amp; Zusatzstoffe</h2>
-      <p class="panel-desc">Das Lexikon unten auf der Speisekarten-Seite. Code ist z.B. <code>1</code> oder <code>A</code>, Name ist die Bezeichnung, Description die Erklärung.</p>
-      <div class="card">
-        <div class="card-header"><h3>Neues Allergen</h3></div>
-        <div class="grid-3">
-          <div>
-            <label for="alg-code">Code</label>
-            <input type="text" id="alg-code" placeholder="z.B. 1 oder A">
-          </div>
-          <div>
-            <label for="alg-name">Name</label>
-            <input type="text" id="alg-name" placeholder="z.B. Farbstoff">
-          </div>
-          <div style="display:flex;align-items:flex-end">
-            <button class="btn primary" id="alg-add-btn" style="width:100%">Hinzufügen</button>
-          </div>
+      <div class="panel-head">
+        <h2>⚠️ Allergene &amp; Zusatzstoffe</h2>
+        <p class="panel-desc">Das Lexikon unter der Speisekarte. Codes (z. B. <code>1</code> oder <code>A</code>) erscheinen als hochgestellte Ziffern hinter den Gerichten.</p>
+      </div>
+      <div class="section-card">
+        <div class="section-card-head">
+          <div class="titlebar"><span class="icon">➕</span><h3>Neuen Eintrag anlegen</h3></div>
         </div>
-        <div style="margin-top:1rem">
-          <label for="alg-description">Beschreibung (optional)</label>
-          <input type="text" id="alg-description" placeholder="z.B. Enthält künstlichen Farbstoff">
+        <div class="section-card-body">
+          <div class="grid-3">
+            <div>
+              <label for="alg-code">Code</label>
+              <input type="text" id="alg-code" placeholder="z. B. 1 oder A">
+            </div>
+            <div>
+              <label for="alg-name">Name</label>
+              <input type="text" id="alg-name" placeholder="z. B. Farbstoff">
+            </div>
+            <div style="display:flex;align-items:flex-end">
+              <button class="btn primary full" id="alg-add-btn">Hinzufügen</button>
+            </div>
+          </div>
+          <div style="margin-top:1rem">
+            <label for="alg-description">Beschreibung (optional)</label>
+            <input type="text" id="alg-description" placeholder="z. B. Enthält künstlichen Farbstoff">
+          </div>
         </div>
       </div>
       <div id="allergens-list" class="loading">Lade Allergene…</div>
     </section>
 
+    <!-- ═══════════ SICHTBARKEIT ═══════════ -->
+    <section class="panel" id="panel-visibility">
+      <div class="panel-head">
+        <h2>👁️ Sichtbarkeit der Bereiche</h2>
+        <p class="panel-desc">Einzelne Seitenbereiche temporär ausblenden – ohne Inhalte zu löschen. Praktisch z. B. um den Team-Bereich zu verstecken, solange noch keine Fotos da sind.</p>
+      </div>
+      <div id="visibility-list" class="loading">Lade Sichtbarkeit…</div>
+    </section>
+
+    <!-- ═══════════ DESIGN ═══════════ -->
+    <section class="panel" id="panel-design">
+      <div class="panel-head">
+        <h2>🎨 Design</h2>
+        <p class="panel-desc">Farben und Schriftarten. Farben als Hex-Code (z. B. <code>#556b2f</code>). Änderungen wirken sich sofort auf der Live-Seite aus.</p>
+      </div>
+      <div id="design-list" class="loading">Lade Einstellungen…</div>
+    </section>
+
   </main>
 </div>
+
+<!-- Lightbox für Bild-Vollansicht -->
+<div class="lightbox" id="lightbox"><img id="lightbox-img" alt=""></div>
 
 <!-- Toast container -->
 <div id="toast"></div>
 
-<!-- ═══════════════════════════════ SUPABASE CONFIG ══════════════════════════ -->
+<!-- ═══════════════ SUPABASE CONFIG ═══════════════ -->
 <script>
-  // HIER EURE ECHTEN WERTE EINFÜGEN (gleich wie in index.html!)
   window.SUPABASE_URL      = 'https://htvbuooggxfvjiuvsoyl.supabase.co';
   window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh0dmJ1b29nZ3hmdmppdXZzb3lsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3OTA2MDUsImV4cCI6MjA5MjM2NjYwNX0.RJKwUlccddd9jQAEbx45j9JV0qmiv8igpGYMQPuKgnQ';
 </script>
 
-<!-- ═══════════════════════════════ ADMIN LOGIC ═══════════════════════════════ -->
+<!-- ═══════════════ ADMIN LOGIC ═══════════════ -->
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const sb = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+const BUCKET = 'RhodosBilder';
 
-/* ─────────────────────────────────────────────────
-   HELPERS
-   ───────────────────────────────────────────────── */
+/* ─── HELPERS ─── */
 const $  = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const esc = (s) => (s ?? '').toString()
@@ -620,9 +645,14 @@ function show(viewId){
   $('#' + viewId).classList.add('active');
 }
 
-/* ─────────────────────────────────────────────────
-   AUTH
-   ───────────────────────────────────────────────── */
+/* ─── LIGHTBOX ─── */
+$('#lightbox').addEventListener('click', () => $('#lightbox').classList.remove('show'));
+function openLightbox(url){
+  $('#lightbox-img').src = url;
+  $('#lightbox').classList.add('show');
+}
+
+/* ─── AUTH ─── */
 async function checkSession(){
   const { data:{ session } } = await sb.auth.getSession();
   if (session) {
@@ -661,9 +691,7 @@ $('#logout-btn').addEventListener('click', async () => {
   location.reload();
 });
 
-/* ─────────────────────────────────────────────────
-   TAB SWITCHING
-   ───────────────────────────────────────────────── */
+/* ─── TABS ─── */
 $$('aside.sidebar nav button').forEach(btn => {
   btn.addEventListener('click', () => {
     const tab = btn.dataset.tab;
@@ -672,314 +700,533 @@ $$('aside.sidebar nav button').forEach(btn => {
   });
 });
 
-/* ─────────────────────────────────────────────────
-   LOAD ALL DATA
-   ───────────────────────────────────────────────── */
+/* ═══════════════════════════════════════════════════════════════════════════
+   INHALTS-/BILD-DEFINITIONEN
+   Diese Listen definieren, was die Website tatsächlich anzeigt.
+   Der Admin kennt diese Slots und zeigt sie in der richtigen Reihenfolge.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+// Text-Felder gruppiert nach Website-Bereich (in Reihenfolge der Seite)
+const TEXT_SECTIONS = [
+  { icon:'🌅', name:'Startbereich (Hero)', hint:'Ganz oben auf der Seite', fields:[
+    { key:'hero_label',     label:'Eyebrow (kleiner Text)',  type:'text' },
+    { key:'hero_title',     label:'Haupttitel',              type:'text' },
+    { key:'hero_subtitle',  label:'Untertitel',              type:'text' },
+    { key:'hero_address',   label:'Adresszeile',             type:'text' },
+    { key:'hero_cta',       label:'Button-Text',             type:'text' },
+  ]},
+  { icon:'ℹ️', name:'Info-Leiste', hint:'Schmaler Streifen direkt unter der Navigation', fields:[
+    { key:'info_bar_text',  label:'Info-Text',               type:'textarea', html:true },
+  ]},
+  { icon:'🍽️', name:'Speisekarte (Texte)', hint:'Überschriften und Hinweise rund um die Speisekarte', fields:[
+    { key:'menu_eyebrow',   label:'Eyebrow',                 type:'text' },
+    { key:'menu_title',     label:'Überschrift',             type:'text' },
+    { key:'menu_notice',    label:'Hinweis-Box (oben)',      type:'textarea', html:true },
+    { key:'allergens_intro',label:'Erklärung Allergen-Codes',type:'textarea' },
+    { key:'menu_footnote',  label:'Fußnote unter Speisekarte', type:'text' },
+  ]},
+  { icon:'📸', name:'Galerie „Einblicke"', hint:'Texte über und unter den 5 Galerie-Bildern', fields:[
+    { key:'gallery_eyebrow',label:'Eyebrow',                 type:'text' },
+    { key:'gallery_title',  label:'Überschrift',             type:'text' },
+    { key:'gallery_note',   label:'Hinweis unter Galerie',   type:'text' },
+  ]},
+  { icon:'👤', name:'Über uns', hint:'Vorstellungs-Block', fields:[
+    { key:'about_eyebrow',  label:'Eyebrow',                 type:'text' },
+    { key:'about_pullquote',label:'Pullquote (großer Satz)', type:'textarea' },
+    { key:'about_p1',       label:'Absatz 1',                type:'textarea' },
+    { key:'about_p2',       label:'Absatz 2',                type:'textarea' },
+    { key:'about_p3',       label:'Absatz 3',                type:'textarea' },
+  ]},
+  { icon:'👥', name:'Team / Gründer', hint:'Die zwei Personen-Karten', fields:[
+    { key:'team_eyebrow',         label:'Eyebrow',           type:'text' },
+    { key:'team_title',           label:'Überschrift',       type:'text' },
+    { key:'team_member_1_name',   label:'Person 1 — Name',   type:'text' },
+    { key:'team_member_1_role',   label:'Person 1 — Rolle',  type:'text' },
+    { key:'team_member_1_bio',    label:'Person 1 — Bio',    type:'textarea' },
+    { key:'team_member_2_name',   label:'Person 2 — Name',   type:'text' },
+    { key:'team_member_2_role',   label:'Person 2 — Rolle',  type:'text' },
+    { key:'team_member_2_bio',    label:'Person 2 — Bio',    type:'textarea' },
+  ]},
+  { icon:'📜', name:'Geschichte / Zeitleiste', hint:'Vier Stationen der Restaurant-Geschichte', fields:[
+    { key:'history_eyebrow',   label:'Eyebrow',              type:'text' },
+    { key:'history_title',     label:'Überschrift',          type:'text' },
+    { key:'history_1_year',    label:'Station 1 — Jahr/Titel', type:'text' },
+    { key:'history_1_text',    label:'Station 1 — Text',     type:'textarea', html:true },
+    { key:'history_2_year',    label:'Station 2 — Jahr/Titel', type:'text' },
+    { key:'history_2_text',    label:'Station 2 — Text',     type:'textarea', html:true },
+    { key:'history_3_year',    label:'Station 3 — Jahr/Titel', type:'text' },
+    { key:'history_3_text',    label:'Station 3 — Text',     type:'textarea', html:true },
+    { key:'history_4_year',    label:'Station 4 — Jahr/Titel', type:'text' },
+    { key:'history_4_text',    label:'Station 4 — Text',     type:'textarea', html:true },
+  ]},
+  { icon:'⭐', name:'Rezensionen', hint:'Überschriften über dem Famewall-Embed', fields:[
+    { key:'reviews_eyebrow', label:'Eyebrow',                type:'text' },
+    { key:'reviews_title',   label:'Überschrift',            type:'text' },
+  ]},
+  { icon:'🕒', name:'Öffnungszeiten', hint:'Wochentage + „Kein Lieferservice"-Hinweis', fields:[
+    { key:'hours_eyebrow',     label:'Eyebrow',              type:'text' },
+    { key:'hours_title',       label:'Überschrift',          type:'text' },
+    { key:'hours_monday',      label:'Montag',               type:'text' },
+    { key:'hours_tuesday',     label:'Dienstag',             type:'text' },
+    { key:'hours_wednesday',   label:'Mittwoch',             type:'text' },
+    { key:'hours_thursday',    label:'Donnerstag',           type:'text' },
+    { key:'hours_friday',      label:'Freitag',              type:'text' },
+    { key:'hours_saturday',    label:'Samstag',              type:'text' },
+    { key:'hours_sunday',      label:'Sonntag',              type:'text' },
+    { key:'no_delivery_title', label:'„Kein Lieferservice" – Titel', type:'text' },
+    { key:'no_delivery_text',  label:'„Kein Lieferservice" – Text',  type:'textarea' },
+  ]},
+  { icon:'📍', name:'Kontakt &amp; Anfahrt', hint:'Adresse, Telefon, E-Mail, Öffnungs-Hinweis', fields:[
+    { key:'contact_eyebrow',     label:'Eyebrow',            type:'text' },
+    { key:'contact_title',       label:'Überschrift',        type:'text' },
+    { key:'contact_address',     label:'Adresse',            type:'textarea', html:true },
+    { key:'contact_hours',       label:'Öffnungszeiten (kurz)', type:'textarea', html:true },
+    { key:'contact_phone',       label:'Telefon (Anzeige)',  type:'text' },
+    { key:'contact_phone_link',  label:'Telefon (Wählformat, z. B. +49221351111)', type:'text' },
+    { key:'contact_email',       label:'E-Mail',             type:'text' },
+    { key:'contact_ordering',    label:'Bestell-Hinweis',    type:'textarea', html:true },
+    { key:'contact_maps_url',    label:'Google-Maps-Link',   type:'text' },
+  ]},
+  { icon:'🦶', name:'Footer / Logo-Schriftzug', hint:'Wird angezeigt, solange kein Logo-Bild hochgeladen ist', fields:[
+    { key:'nav_logo_text',     label:'Logo-Schriftzug (Navi + Footer)', type:'text' },
+    { key:'footer_address',    label:'Footer – Adresszeile', type:'text' },
+    { key:'footer_copyright',  label:'Footer – Copyright',   type:'text' },
+  ]},
+  { icon:'⚖️', name:'Impressum &amp; Datenschutz', hint:'Pflichtangaben im Impressum-Modal', fields:[
+    { key:'impressum_firma_adresse', label:'Firmenname &amp; Adresse', type:'textarea', html:true },
+    { key:'impressum_vertretung',    label:'Vertretungsberechtigte',   type:'text' },
+    { key:'impressum_handelsregister', label:'Handelsregister (optional)', type:'text' },
+    { key:'impressum_ust_idnr',      label:'USt-IdNr. (optional)',     type:'text' },
+    { key:'impressum_aufsichtsbehoerde', label:'Aufsichtsbehörde',     type:'textarea', html:true },
+  ]},
+  { icon:'🔍', name:'SEO / Meta', hint:'Was Google &amp; Social-Media anzeigen', fields:[
+    { key:'meta_title',       label:'Seiten-Titel (Browser-Tab)', type:'text' },
+    { key:'meta_description', label:'Beschreibung (Suchergebnis)', type:'textarea' },
+  ]},
+];
+
+// Bild-Slots gruppiert nach Website-Bereich
+// Die label_dynamic Funktion erlaubt dynamische Labels (z.B. Team-Namen aus content)
+const IMAGE_SECTIONS = [
+  { icon:'🏷️', name:'Logo &amp; Favicon', hint:'Logo erscheint in Navigation + Footer. Favicon ist das kleine Icon im Browser-Tab.', slots:[
+    { key:'logo_image', label:'Restaurant-Logo', where:'Navigation oben links + Footer unten', kind:'logo',
+      hint:'Quadratisches PNG mit transparentem Hintergrund, mind. 200×200 px' },
+    { key:'favicon', label:'Favicon', where:'Browser-Tab und Lesezeichen', kind:'favicon',
+      hint:'Quadratisches PNG/ICO, mind. 64×64 px (besser 256×256)' },
+  ]},
+  { icon:'🌅', name:'Startbild', hint:'Großes Hintergrundbild ganz oben (Hero)', slots:[
+    { key:'hero_image', label:'Hero-Hintergrundbild', where:'Hinter dem großen „Rhodos"-Schriftzug',
+      hint:'Querformat, mind. 1920×1080 px. Wird mit dunklem Overlay versehen.' },
+  ]},
+  { icon:'📸', name:'Galerie „Einblicke" (5 Bilder)', hint:'Genau diese 5 Bilder sind auf der Website sichtbar – in dieser Reihenfolge.', slots:[
+    { key:'gallery_1', label:'Gyros vom Grill', where:'Galerie – großes Bild oben links (breit)',
+      hint:'Querformat empfohlen. Wird über zwei Spalten dargestellt.' },
+    { key:'gallery_2', label:'Griechischer Salat', where:'Galerie – oben rechts',
+      hint:'Quadratisch oder Querformat.' },
+    { key:'gallery_3', label:'Rhodos-Pita', where:'Galerie – mittlere Reihe links',
+      hint:'Quadratisch oder Querformat.' },
+    { key:'gallery_4', label:'Grillteller', where:'Galerie – mittlere Reihe Mitte',
+      hint:'Quadratisch oder Querformat.' },
+    { key:'gallery_5', label:'Das Lokal von innen', where:'Galerie – mittlere Reihe rechts',
+      hint:'Quadratisch oder Querformat.' },
+  ]},
+  { icon:'👥', name:'Team-Fotos', hint:'Porträts der zwei Gründer (kreisrund auf der Seite dargestellt)', slots:[
+    { key:'team_member_1', label_dynamic:(c) => `Person 1 — ${c.team_member_1_name || '[Name fehlt]'}`,
+      where:'Über-uns-Bereich – linke Karte', kind:'logo',
+      hint:'Portraitfoto, quadratisch. Wird kreisrund zugeschnitten.' },
+    { key:'team_member_2', label_dynamic:(c) => `Person 2 — ${c.team_member_2_name || '[Name fehlt]'}`,
+      where:'Über-uns-Bereich – rechte Karte', kind:'logo',
+      hint:'Portraitfoto, quadratisch. Wird kreisrund zugeschnitten.' },
+  ]},
+];
+
+// Liste aller bekannten Bild-Keys zur Erkennung von "verwaisten" Bildern
+const KNOWN_IMAGE_KEYS = new Set(
+  IMAGE_SECTIONS.flatMap(sec => sec.slots.map(s => s.key))
+);
+
+/* ═══════════ LOAD ALL ═══════════ */
 async function loadAll(){
   await Promise.all([
-    loadContent(),
-    loadSettings(),
-    loadImages(),
-    loadLogoCard(),
-    loadSections(),
+    loadTexts(),
+    loadImagesPanel(),
     loadMenu(),
     loadAllergens(),
+    loadVisibility(),
+    loadDesign(),
   ]);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   INHALTE (site_content)
+   TEXTE — slot-basiert nach Website-Reihenfolge
    ═══════════════════════════════════════════════════════════════════════════ */
-async function loadContent(){
-  const container = $('#content-list');
+const _textState = {
+  rows:    new Map(),  // key -> DB-Row
+  dirty:   new Map(),  // key -> neuer Wert
+  inputs:  new Map(),  // key -> input/textarea Element
+};
+
+async function loadTexts(){
+  const container = $('#texts-list');
   container.className = 'loading';
-  container.textContent = 'Lade Inhalte…';
-  const { data, error } = await sb.from('site_content')
-    .select('*')
-    .order('group_name', { ascending:true })
-    .order('sort_order', { ascending:true });
+  container.textContent = 'Lade Texte…';
+
+  const { data, error } = await sb.from('site_content').select('*');
   if (error) { container.textContent = 'Fehler: ' + error.message; return; }
+
+  _textState.rows.clear();
+  _textState.dirty.clear();
+  _textState.inputs.clear();
+  data.forEach(r => _textState.rows.set(r.key, r));
 
   container.className = '';
   container.innerHTML = '';
 
-  // Gruppieren
-  const groups = {};
-  data.forEach(row => {
-    const g = row.group_name || 'Sonstiges';
-    (groups[g] ||= []).push(row);
+  // Bekannte Keys aus TEXT_SECTIONS
+  const knownKeys = new Set(TEXT_SECTIONS.flatMap(s => s.fields.map(f => f.key)));
+
+  TEXT_SECTIONS.forEach(section => {
+    const card = document.createElement('div');
+    card.className = 'section-card';
+    card.innerHTML = `
+      <div class="section-card-head">
+        <div class="titlebar">
+          <span class="icon">${section.icon}</span>
+          <h3>${section.name}</h3>
+          ${section.hint ? `<span class="hint">${section.hint}</span>` : ''}
+        </div>
+      </div>
+      <div class="section-card-body"></div>
+    `;
+    const body = card.querySelector('.section-card-body');
+
+    section.fields.forEach(field => {
+      const row = _textState.rows.get(field.key);
+      const value = row?.value ?? '';
+      const fieldEl = document.createElement('div');
+      fieldEl.className = 'field';
+      fieldEl.dataset.key = field.key;
+
+      const inputId = 'fld_' + field.key;
+      fieldEl.innerHTML = `
+        <div class="field-head">
+          <label for="${inputId}" class="field-label">${field.label}</label>
+          <span class="field-saved" data-saved>✓ Gespeichert</span>
+        </div>
+        ${ field.type === 'textarea'
+            ? `<textarea id="${inputId}" data-input>${esc(value)}</textarea>`
+            : `<input type="text" id="${inputId}" data-input value="${esc(value)}">`
+        }
+        ${ field.html ? `<div class="field-help" style="margin-top:.3rem">HTML erlaubt — z. B. &lt;br&gt; für Zeilenumbruch, &lt;strong&gt; für Fett</div>` : '' }
+      `;
+      const input = fieldEl.querySelector('[data-input]');
+      _textState.inputs.set(field.key, input);
+
+      input.addEventListener('input', () => {
+        const newVal = input.value;
+        const origVal = row?.value ?? '';
+        if (newVal !== origVal) {
+          _textState.dirty.set(field.key, newVal);
+          fieldEl.classList.add('dirty');
+        } else {
+          _textState.dirty.delete(field.key);
+          fieldEl.classList.remove('dirty');
+        }
+        updateTextSaveBar();
+      });
+
+      body.appendChild(fieldEl);
+    });
+
+    container.appendChild(card);
   });
 
-  Object.entries(groups).forEach(([groupName, rows]) => {
-    const title = document.createElement('div');
-    title.className = 'group-title';
-    title.textContent = groupName;
-    container.appendChild(title);
-
-    rows.forEach(row => {
-      const isLong = (row.value || '').length > 80 || row.content_type === 'html';
-      const el = document.createElement('div');
-      el.className = 'item';
-      el.innerHTML = `
-        <div class="item-header">
-          <div>
-            <div class="item-label">${esc(row.label || row.key)}</div>
-            <div class="item-key">${esc(row.key)}${row.content_type ? ' · ' + esc(row.content_type) : ''}</div>
-          </div>
-          <div class="item-actions">
-            <button class="btn sm primary" data-save>Speichern</button>
-          </div>
+  // Unbekannte Keys (vom alten Admin angelegt, evtl. von Benutzer ergänzt)
+  const orphans = data.filter(r => !knownKeys.has(r.key));
+  if (orphans.length) {
+    const card = document.createElement('div');
+    card.className = 'section-card';
+    card.innerHTML = `
+      <div class="section-card-head">
+        <div class="titlebar">
+          <span class="icon">📦</span>
+          <h3>Weitere Texte (nicht der Website zugeordnet)</h3>
+          <span class="hint">Diese Einträge werden auf der Website nicht angezeigt</span>
         </div>
-        ${ isLong
-            ? `<textarea data-value>${esc(row.value || '')}</textarea>`
-            : `<input type="text" data-value value="${esc(row.value || '')}">`
+      </div>
+      <div class="section-card-body"></div>
+    `;
+    const body = card.querySelector('.section-card-body');
+    orphans.forEach(row => {
+      const fieldEl = document.createElement('div');
+      fieldEl.className = 'field';
+      fieldEl.innerHTML = `
+        <div class="field-head">
+          <label class="field-label">${esc(row.label || row.key)} <span style="color:var(--text-mute);font-family:'SF Mono',monospace;font-size:.7rem">${esc(row.key)}</span></label>
+          <button class="btn sm danger" data-orphan-del>Löschen</button>
+        </div>
+        ${ (row.value || '').length > 80
+            ? `<textarea data-input readonly>${esc(row.value || '')}</textarea>`
+            : `<input type="text" data-input value="${esc(row.value || '')}" readonly>`
         }
       `;
-      el.querySelector('[data-save]').addEventListener('click', async () => {
-        const newVal = el.querySelector('[data-value]').value;
-        const btn = el.querySelector('[data-save]');
-        btn.disabled = true; btn.textContent = '…';
-        const { error } = await sb.from('site_content')
-          .update({ value:newVal, updated_at:new Date().toISOString() })
-          .eq('id', row.id);
-        btn.disabled = false; btn.textContent = 'Speichern';
+      fieldEl.querySelector('[data-orphan-del]').addEventListener('click', async () => {
+        if (!confirm(`Eintrag „${row.key}" wirklich löschen?`)) return;
+        const { error } = await sb.from('site_content').delete().eq('id', row.id);
         if (error) toast('Fehler: ' + error.message, 'err');
-        else { row.value = newVal; toast('Gespeichert'); }
+        else { toast('Gelöscht'); loadTexts(); }
       });
-      container.appendChild(el);
+      body.appendChild(fieldEl);
     });
-  });
+    container.appendChild(card);
+  }
+
+  updateTextSaveBar();
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   DESIGN (site_settings)
-   ═══════════════════════════════════════════════════════════════════════════ */
-async function loadSettings(){
-  const container = $('#design-list');
-  container.className = 'loading';
-  container.textContent = 'Lade Einstellungen…';
-  const { data, error } = await sb.from('site_settings')
-    .select('*')
-    .order('group_name', { ascending:true })
-    .order('sort_order', { ascending:true });
-  if (error) { container.textContent = 'Fehler: ' + error.message; return; }
+function updateTextSaveBar(){
+  const n = _textState.dirty.size;
+  $('#texts-dirty-count').textContent = n;
+  $('#texts-savebar').classList.toggle('show', n > 0);
+}
 
-  container.className = '';
-  container.innerHTML = '';
+$('#texts-discard').addEventListener('click', () => {
+  _textState.dirty.forEach((_, key) => {
+    const input = _textState.inputs.get(key);
+    const row = _textState.rows.get(key);
+    if (input) input.value = row?.value ?? '';
+    const fieldEl = input?.closest('.field');
+    if (fieldEl) fieldEl.classList.remove('dirty');
+  });
+  _textState.dirty.clear();
+  updateTextSaveBar();
+});
 
-  const groups = {};
-  data.forEach(row => { (groups[row.group_name || 'Allgemein'] ||= []).push(row); });
-
-  Object.entries(groups).forEach(([gn, rows]) => {
-    const title = document.createElement('div');
-    title.className = 'group-title';
-    title.textContent = gn;
-    container.appendChild(title);
-
-    rows.forEach(row => {
-      const el = document.createElement('div');
-      el.className = 'item';
-      const isColor = row.setting_type === 'color' || /^#[0-9a-f]{3,8}$/i.test(row.value || '');
-      el.innerHTML = `
-        <div class="item-header">
-          <div>
-            <div class="item-label">${esc(row.label || row.key)}</div>
-            <div class="item-key">${esc(row.key)}${row.setting_type ? ' · ' + esc(row.setting_type) : ''}</div>
-          </div>
-          <div class="item-actions">
-            <button class="btn sm primary" data-save>Speichern</button>
-          </div>
-        </div>
-        ${ isColor
-            ? `<div class="row tight">
-                 <input type="color" data-value value="${esc(row.value || '#000000')}" style="max-width:80px">
-                 <input type="text" data-text value="${esc(row.value || '')}">
-               </div>`
-            : `<input type="text" data-value value="${esc(row.value || '')}">`
-        }
-      `;
-      if (isColor) {
-        const col = el.querySelector('input[type=color]');
-        const txt = el.querySelector('[data-text]');
-        col.addEventListener('input', () => txt.value = col.value);
-        txt.addEventListener('input', () => {
-          if (/^#[0-9a-f]{6}$/i.test(txt.value)) col.value = txt.value;
-        });
+$('#texts-save-all').addEventListener('click', async () => {
+  if (!_textState.dirty.size) return;
+  const btn = $('#texts-save-all');
+  btn.disabled = true; btn.textContent = 'Speichere…';
+  const updates = [];
+  const inserts = [];
+  for (const [key, value] of _textState.dirty.entries()) {
+    const row = _textState.rows.get(key);
+    if (row) {
+      updates.push({ id: row.id, value, updated_at: new Date().toISOString() });
+    } else {
+      // Neue Zeile (existiert noch nicht in DB)
+      const fieldDef = TEXT_SECTIONS.flatMap(s => s.fields).find(f => f.key === key);
+      inserts.push({
+        key,
+        value,
+        label: fieldDef?.label || key,
+        content_type: fieldDef?.type === 'textarea' ? (fieldDef.html ? 'html' : 'textarea') : 'text',
+        updated_at: new Date().toISOString(),
+      });
+    }
+  }
+  try {
+    for (const u of updates) {
+      const { error } = await sb.from('site_content')
+        .update({ value: u.value, updated_at: u.updated_at })
+        .eq('id', u.id);
+      if (error) throw error;
+    }
+    if (inserts.length) {
+      const { error } = await sb.from('site_content').insert(inserts);
+      if (error) throw error;
+    }
+    toast(`${_textState.dirty.size} Änderung(en) gespeichert`);
+    // ✓-Badges anzeigen
+    _textState.dirty.forEach((_, key) => {
+      const input = _textState.inputs.get(key);
+      const fieldEl = input?.closest('.field');
+      const saved = fieldEl?.querySelector('[data-saved]');
+      if (saved) {
+        saved.classList.add('show');
+        setTimeout(() => saved.classList.remove('show'), 1800);
       }
-      el.querySelector('[data-save]').addEventListener('click', async () => {
-        const newVal = isColor
-          ? el.querySelector('[data-text]').value
-          : el.querySelector('[data-value]').value;
-        const btn = el.querySelector('[data-save]');
-        btn.disabled = true; btn.textContent = '…';
-        const { error } = await sb.from('site_settings')
-          .update({ value:newVal, updated_at:new Date().toISOString() })
-          .eq('id', row.id);
-        btn.disabled = false; btn.textContent = 'Speichern';
-        if (error) toast('Fehler: ' + error.message, 'err');
-        else { row.value = newVal; toast('Gespeichert'); }
-      });
-      container.appendChild(el);
     });
-  });
-}
+    await loadTexts();
+  } catch (err) {
+    toast('Fehler: ' + (err.message || err), 'err', 5000);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Alle speichern';
+  }
+});
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   BILDER (site_images + Storage)
+   BILDER — slot-basiert
    ═══════════════════════════════════════════════════════════════════════════ */
-const BUCKET = 'RhodosBilder';
+let _imagesData = [];
+let _contentCache = {};
 
-// Cache für aktuelle Bilder-Daten (für key-Generierung etc.)
-let _imagesCache = [];
-
-async function loadImages(){
+async function loadImagesPanel(){
   const container = $('#images-list');
   container.className = 'loading';
   container.textContent = 'Lade Bilder…';
-  const { data, error } = await sb.from('site_images')
-    .select('*')
-    .order('group_name', { ascending:true, nullsFirst:false })
-    .order('sort_order', { ascending:true })
-    .order('key', { ascending:true });
-  if (error) { container.textContent = 'Fehler: ' + error.message; return; }
+
+  // Sowohl Bilder als auch Content (für dynamische Labels wie Team-Namen)
+  const [imgRes, contRes] = await Promise.all([
+    sb.from('site_images').select('*'),
+    sb.from('site_content').select('key,value'),
+  ]);
+  if (imgRes.error) { container.textContent = 'Fehler: ' + imgRes.error.message; return; }
+  _imagesData = imgRes.data || [];
+  _contentCache = Object.fromEntries((contRes.data || []).map(r => [r.key, r.value]));
+
   container.className = '';
   container.innerHTML = '';
-  _imagesCache = data || [];
 
-  if (!data.length) {
-    container.innerHTML = `
-      <div class="img-empty">
-        <div class="icon">📷</div>
-        <div>Noch keine Bilder hochgeladen.</div>
-        <div style="margin-top:.75rem;font-size:.8rem">Klicke oben auf <strong>+ Neuer Bereich</strong>, um loszulegen.</div>
-      </div>`;
-    return;
-  }
+  // Index nach key
+  const byKey = new Map(_imagesData.map(r => [r.key, r]));
 
-  // Gruppieren nach group_name (null/leer => "Einzelbilder")
-  const groups = new Map();
-  data.forEach(row => {
-    const g = row.group_name || '__none__';
-    if (!groups.has(g)) groups.set(g, []);
-    groups.get(g).push(row);
-  });
-
-  groups.forEach((items, groupName) => {
-    const isStandalone = groupName === '__none__';
-    const displayName  = isStandalone ? 'Einzelbilder' : groupName;
-    const section = document.createElement('div');
-    section.className = 'img-group-section';
-    section.innerHTML = `
-      <div class="img-group-header">
-        <div class="img-group-title">
-          <span class="name">${esc(displayName)}</span>
-          <span class="count">${items.length} ${items.length === 1 ? 'Bild' : 'Bilder'}</span>
-        </div>
-        <div class="img-group-actions">
-          ${ !isStandalone
-              ? `<button class="btn primary sm" data-add-to-group>+ Foto hinzufügen</button>
-                 <button class="btn sm danger" data-del-group>Bereich löschen</button>`
-              : `<button class="btn sm" data-add-standalone>+ Einzelbild</button>` }
+  IMAGE_SECTIONS.forEach(section => {
+    const card = document.createElement('div');
+    card.className = 'section-card';
+    card.innerHTML = `
+      <div class="section-card-head">
+        <div class="titlebar">
+          <span class="icon">${section.icon}</span>
+          <h3>${section.name}</h3>
+          ${section.hint ? `<span class="hint">${section.hint}</span>` : ''}
         </div>
       </div>
-      <div class="img-grid"></div>
+      <div class="section-card-body">
+        <div class="img-slot-grid"></div>
+      </div>
     `;
-    const grid = section.querySelector('.img-grid');
-    items.forEach(row => grid.appendChild(buildImageCard(row)));
-    container.appendChild(section);
-
-    // Add-to-group Button
-    const addBtn = section.querySelector('[data-add-to-group]');
-    if (addBtn) addBtn.addEventListener('click', () => addPhotoToGroup(groupName));
-
-    const addStandalone = section.querySelector('[data-add-standalone]');
-    if (addStandalone) addStandalone.addEventListener('click', () => addStandaloneImage());
-
-    // Delete-group Button (löscht alle Bilder des Bereichs)
-    const delGroupBtn = section.querySelector('[data-del-group]');
-    if (delGroupBtn) delGroupBtn.addEventListener('click', () => deleteGroup(groupName, items));
+    const grid = card.querySelector('.img-slot-grid');
+    section.slots.forEach(slot => {
+      const row = byKey.get(slot.key);
+      const labelText = slot.label_dynamic ? slot.label_dynamic(_contentCache) : slot.label;
+      grid.appendChild(buildImageSlot(slot, row, labelText));
+    });
+    container.appendChild(card);
   });
+
+  // Verwaiste Bilder (in DB, aber nicht in unserer Slot-Liste)
+  const orphans = _imagesData.filter(r => !KNOWN_IMAGE_KEYS.has(r.key));
+  if (orphans.length) {
+    const card = document.createElement('div');
+    card.className = 'section-card';
+    card.innerHTML = `
+      <div class="section-card-head">
+        <div class="titlebar">
+          <span class="icon">📦</span>
+          <h3>Andere / nicht zugeordnete Bilder</h3>
+          <span class="hint">Diese Bilder werden derzeit nirgendwo auf der Website angezeigt</span>
+        </div>
+      </div>
+      <div class="section-card-body">
+        <div class="orphan-list"></div>
+      </div>
+    `;
+    const list = card.querySelector('.orphan-list');
+    list.innerHTML = `
+      <h4>⚠️ ${orphans.length} unbenutzte(s) Bild(er)</h4>
+      <div class="desc">Diese Einträge stammen aus früheren Tests oder dem alten Admin. Sie verwenden Speicherplatz, aber die Website zeigt sie nicht an. Du kannst sie hier sicher löschen.</div>
+    `;
+    orphans.forEach(row => {
+      const r = document.createElement('div');
+      r.className = 'orphan-row';
+      r.innerHTML = `
+        <div class="orphan-thumb">${row.public_url ? `<img src="${esc(row.public_url)}" alt="">` : ''}</div>
+        <div class="orphan-info">
+          <div>${esc(row.label || row.key)}</div>
+          <div class="key">${esc(row.key)}${row.group_name ? ' · ' + esc(row.group_name) : ''}</div>
+        </div>
+        <button class="btn sm danger" data-orphan-del>Löschen</button>
+      `;
+      r.querySelector('[data-orphan-del]').addEventListener('click', async () => {
+        if (!confirm(`Bild „${row.label || row.key}" wirklich endgültig löschen?`)) return;
+        if (row.storage_path) await sb.storage.from(BUCKET).remove([row.storage_path]);
+        const { error } = await sb.from('site_images').delete().eq('id', row.id);
+        if (error) toast('Fehler: ' + error.message, 'err');
+        else { toast('Gelöscht'); loadImagesPanel(); }
+      });
+      list.appendChild(r);
+    });
+    container.appendChild(card);
+  }
 }
 
-function buildImageCard(row){
-  const isVideo = /\.(mp4|webm|mov|m4v)$/i.test(row.storage_path || '') || /video/.test(row.content_type || '');
+function buildImageSlot(slot, row, labelText){
+  const hasImg = row && row.public_url;
+  const isVideo = hasImg && /\.(mp4|webm|mov|m4v)$/i.test(row.storage_path || '');
   const card = document.createElement('div');
-  card.className = 'img-card';
+  card.className = 'img-slot' + (slot.kind === 'logo' ? ' logo-slot' : '') + (slot.kind === 'favicon' ? ' favicon-slot' : '');
   card.innerHTML = `
-    <div class="img-thumb">
-      ${ row.public_url
+    <div class="img-slot-preview ${hasImg ? 'has-image' : 'empty'}" data-preview>
+      ${ hasImg
           ? (isVideo
               ? `<video src="${esc(row.public_url)}" muted></video>`
-              : `<img src="${esc(row.public_url)}" alt="">`)
-          : '<span class="empty-icon">📷</span>'
+              : `<img src="${esc(row.public_url)}" alt="${esc(row.alt_text || '')}">`)
+          : `<span class="ph-icon">📷</span><span>Klicken zum Hochladen</span>`
       }
-      <div class="img-thumb-overlay">Klick für Vollbild</div>
     </div>
-    <div class="img-body">
-      <input type="text" data-label value="${esc(row.label || '')}" placeholder="Bezeichnung">
-      <div class="key">${esc(row.key)}</div>
-      <input type="text" data-alt value="${esc(row.alt_text || '')}" placeholder="Alt-Text (für SEO)">
-      <div class="img-actions">
-        <button class="btn sm" data-save>Speichern</button>
-        <button class="btn sm" data-replace>Bild ersetzen</button>
-        <button class="btn sm" data-copy>URL kopieren</button>
-        <button class="btn sm danger" data-del>Löschen</button>
+    <div class="img-slot-body">
+      <div class="img-slot-name">${labelText}</div>
+      ${ slot.where ? `<div class="img-slot-where">📍 ${slot.where}</div>` : '' }
+      ${ slot.hint ? `<div class="img-slot-where" style="color:var(--text-mute);font-style:italic">${slot.hint}</div>` : '' }
+      ${ hasImg ? `
+        <div class="img-slot-alt">
+          <label>Alt-Text (für SEO &amp; Barrierefreiheit)</label>
+          <input type="text" data-alt value="${esc(row.alt_text || '')}" placeholder="kurze Beschreibung für Screenreader">
+        </div>
+      ` : '' }
+      <div class="img-slot-actions">
+        ${ hasImg
+            ? `<button class="btn sm" data-replace>Ersetzen</button>
+               <button class="btn sm" data-save-alt>Alt speichern</button>
+               <button class="btn sm danger" data-remove>Entfernen</button>`
+            : `<button class="btn primary sm" data-upload>Bild hochladen</button>` }
       </div>
     </div>
   `;
 
-  // Vollbild-Vorschau
-  if (row.public_url && !isVideo) {
-    card.querySelector('.img-thumb').addEventListener('click', () => {
-      window.open(row.public_url, '_blank', 'noopener');
-    });
-    card.querySelector('.img-thumb').style.cursor = 'pointer';
+  const preview = card.querySelector('[data-preview]');
+
+  // Klick auf leerer Slot → Upload
+  if (!hasImg) {
+    preview.addEventListener('click', () => uploadImageToSlot(slot));
+  } else if (!isVideo) {
+    // Klick auf Vorschau → Lightbox
+    preview.addEventListener('click', () => openLightbox(row.public_url));
   }
 
-  // Speichern (Label + Alt-Text)
-  card.querySelector('[data-save]').addEventListener('click', async () => {
-    const label = card.querySelector('[data-label]').value.trim();
-    const alt   = card.querySelector('[data-alt]').value.trim();
+  // Buttons
+  const uploadBtn = card.querySelector('[data-upload]');
+  if (uploadBtn) uploadBtn.addEventListener('click', () => uploadImageToSlot(slot));
+
+  const replaceBtn = card.querySelector('[data-replace]');
+  if (replaceBtn) replaceBtn.addEventListener('click', () => uploadImageToSlot(slot, row));
+
+  const saveAlt = card.querySelector('[data-save-alt]');
+  if (saveAlt) saveAlt.addEventListener('click', async () => {
+    const alt = card.querySelector('[data-alt]').value.trim();
+    saveAlt.disabled = true; saveAlt.textContent = '…';
     const { error } = await sb.from('site_images')
-      .update({ label: label || row.key, alt_text: alt, updated_at: new Date().toISOString() })
+      .update({ alt_text: alt, updated_at: new Date().toISOString() })
       .eq('id', row.id);
+    saveAlt.disabled = false; saveAlt.textContent = 'Alt speichern';
     if (error) toast('Fehler: ' + error.message, 'err');
-    else { toast('Gespeichert'); loadImages(); }
+    else toast('Alt-Text gespeichert');
   });
 
-  // Bild ersetzen
-  card.querySelector('[data-replace]').addEventListener('click', () => {
-    triggerFilePick(async (file) => {
-      await replaceImageFile(row, file);
-    });
-  });
-
-  // URL kopieren
-  card.querySelector('[data-copy]').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(row.public_url || '');
-      toast('URL kopiert');
-    } catch { toast('Kopieren fehlgeschlagen', 'err'); }
-  });
-
-  // Einzeln löschen
-  card.querySelector('[data-del]').addEventListener('click', async () => {
-    if (!confirm(`Bild "${row.label || row.key}" wirklich löschen?\n\nDie Datei wird endgültig aus Storage entfernt.`)) return;
-    if (row.storage_path) {
-      await sb.storage.from(BUCKET).remove([row.storage_path]);
-    }
+  const removeBtn = card.querySelector('[data-remove]');
+  if (removeBtn) removeBtn.addEventListener('click', async () => {
+    if (!confirm(`Bild „${labelText}" wirklich entfernen?\n\nDer Slot bleibt bestehen, du kannst jederzeit ein neues Bild hochladen.`)) return;
+    if (row.storage_path) await sb.storage.from(BUCKET).remove([row.storage_path]);
     const { error } = await sb.from('site_images').delete().eq('id', row.id);
     if (error) toast('Fehler: ' + error.message, 'err');
-    else { toast('Gelöscht'); loadImages(); }
+    else { toast('Bild entfernt'); loadImagesPanel(); }
   });
 
   return card;
 }
 
-// ── File-Picker-Helper ─────────────────────────────────────────
 function triggerFilePick(callback){
   const input = $('#img-hidden-file');
-  // Vorherige Listener entfernen
   const newInput = input.cloneNode(true);
   input.parentNode.replaceChild(newInput, input);
   newInput.addEventListener('change', () => {
@@ -990,285 +1237,51 @@ function triggerFilePick(callback){
   newInput.click();
 }
 
-// ── Bild ersetzen (selber Key, neue Datei) ─────────────────────
-async function replaceImageFile(row, file){
-  toast('Ersetze Bild…', 'info');
-  try {
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-    const path = `${row.key}/${Date.now()}-${safeName}`;
-
-    const { error:upErr } = await sb.storage.from(BUCKET).upload(path, file, {
-      cacheControl: '3600', upsert: false,
-      contentType: file.type || undefined,
-    });
-    if (upErr) throw upErr;
-
-    const { data:{ publicUrl } } = sb.storage.from(BUCKET).getPublicUrl(path);
-
-    // Alte Datei aus Storage entfernen
-    if (row.storage_path) {
-      await sb.storage.from(BUCKET).remove([row.storage_path]);
-    }
-
-    // DB aktualisieren
-    const { error:dbErr } = await sb.from('site_images')
-      .update({
-        storage_path: path, public_url: publicUrl,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', row.id);
-    if (dbErr) throw dbErr;
-
-    toast('Bild ersetzt');
-    loadImages();
-  } catch (err) {
-    toast('Fehler: ' + (err.message || err), 'err', 5000);
-  }
-}
-
-// ── Foto in bestehenden Bereich hinzufügen ─────────────────────
-async function addPhotoToGroup(groupName){
-  // Nächsten freien Key finden (z.B. gallery_1, gallery_2, …)
-  const existingKeys = _imagesCache
-    .filter(r => r.group_name === groupName)
-    .map(r => r.key);
-  const prefix = groupName.toLowerCase().replace(/[^a-z0-9_]/g, '_');
-  let n = 1;
-  while (existingKeys.includes(`${prefix}_${n}`)) n++;
-  const suggestedKey = `${prefix}_${n}`;
-
-  const key = prompt(`Schlüssel für das neue Bild im Bereich "${groupName}":\n\n(Ein eindeutiger technischer Name, z.B. "${suggestedKey}". Wird vom Code referenziert.)`, suggestedKey);
-  if (!key || !key.trim()) return;
-  const cleanKey = key.trim();
-  if (_imagesCache.find(r => r.key === cleanKey)) {
-    toast('Schlüssel existiert bereits', 'err'); return;
-  }
-  const label = prompt('Bezeichnung (für dich, z.B. "Gyros-Teller"):', '') || cleanKey;
-
+async function uploadImageToSlot(slot, existingRow){
   triggerFilePick(async (file) => {
-    await uploadNewImage({ key:cleanKey, label, group_name:groupName, alt_text:'', file });
-  });
-}
+    toast('Lade hoch…', 'info');
+    try {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const path = `${slot.key}/${Date.now()}-${safeName}`;
 
-// ── Einzelbild ohne Gruppe hinzufügen ──────────────────────────
-async function addStandaloneImage(){
-  const key = prompt('Schlüssel für das Bild (eindeutiger technischer Name, z.B. "logo_image"):', '');
-  if (!key || !key.trim()) return;
-  const cleanKey = key.trim();
-  if (_imagesCache.find(r => r.key === cleanKey)) {
-    toast('Schlüssel existiert bereits', 'err'); return;
-  }
-  const label = prompt('Bezeichnung (für dich):', '') || cleanKey;
+      const { error: upErr } = await sb.storage.from(BUCKET).upload(path, file, {
+        cacheControl: '3600', upsert: false,
+        contentType: file.type || undefined,
+      });
+      if (upErr) throw upErr;
 
-  triggerFilePick(async (file) => {
-    await uploadNewImage({ key:cleanKey, label, group_name:null, alt_text:'', file });
-  });
-}
+      const { data:{ publicUrl } } = sb.storage.from(BUCKET).getPublicUrl(path);
 
-// ── Komplett neuen Bereich anlegen ─────────────────────────────
-async function createNewGroup(){
-  const groupName = prompt('Name des neuen Bereichs (z.B. "Galerie", "Team", "Mittagstisch"):', '');
-  if (!groupName || !groupName.trim()) return;
-  const cleanGroup = groupName.trim();
-  // Direkt erstes Bild dazu
-  addPhotoToGroup(cleanGroup);
-}
-
-// ── Generische Upload-Funktion ─────────────────────────────────
-async function uploadNewImage({ key, label, group_name, alt_text, file }){
-  toast('Lade hoch…', 'info');
-  try {
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-    const path = `${key}/${Date.now()}-${safeName}`;
-
-    const { error:upErr } = await sb.storage.from(BUCKET).upload(path, file, {
-      cacheControl: '3600', upsert: false,
-      contentType: file.type || undefined,
-    });
-    if (upErr) throw upErr;
-
-    const { data:{ publicUrl } } = sb.storage.from(BUCKET).getPublicUrl(path);
-
-    const { error:dbErr } = await sb.from('site_images').insert({
-      key, label: label || key,
-      storage_path: path, public_url: publicUrl,
-      alt_text, group_name: group_name || null,
-      updated_at: new Date().toISOString(),
-    });
-    if (dbErr) throw dbErr;
-
-    toast('Hochgeladen');
-    loadImages();
-  } catch (err) {
-    toast('Fehler: ' + (err.message || err), 'err', 5000);
-  }
-}
-
-// ── Ganzen Bereich löschen ─────────────────────────────────────
-async function deleteGroup(groupName, items){
-  if (!confirm(`Wirklich den gesamten Bereich "${groupName}" mit ${items.length} ${items.length === 1 ? 'Bild' : 'Bildern'} löschen?\n\nAlle Dateien werden endgültig aus dem Storage entfernt.`)) return;
-  const paths = items.map(r => r.storage_path).filter(Boolean);
-  if (paths.length) {
-    await sb.storage.from(BUCKET).remove(paths);
-  }
-  const ids = items.map(r => r.id);
-  const { error } = await sb.from('site_images').delete().in('id', ids);
-  if (error) toast('Fehler: ' + error.message, 'err');
-  else { toast(`Bereich "${groupName}" gelöscht`); loadImages(); }
-}
-
-// ── Toolbar-Buttons ────────────────────────────────────────────
-$('#img-new-group-btn').addEventListener('click', createNewGroup);
-$('#img-new-standalone-btn').addEventListener('click', addStandaloneImage);
-$('#img-reload-btn').addEventListener('click', loadImages);
-
-// ── DEDIZIERTES LOGO ───────────────────────────────────────────
-const LOGO_KEY = 'logo_image';
-
-async function loadLogoCard(){
-  const preview = $('#logo-preview');
-  const removeBtn = $('#logo-remove-btn');
-  const uploadBtn = $('#logo-upload-btn');
-
-  const { data, error } = await sb.from('site_images')
-    .select('*').eq('key', LOGO_KEY).maybeSingle();
-
-  if (error) {
-    preview.innerHTML = '<span class="logo-placeholder">Fehler beim Laden</span>';
-    return;
-  }
-
-  if (data && data.public_url) {
-    preview.innerHTML = `<img src="${esc(data.public_url)}" alt="">`;
-    preview.classList.add('has-logo');
-    removeBtn.style.display = '';
-    uploadBtn.textContent = 'Logo ersetzen';
-    // Klick auf das Vorschau-Bild öffnet Vollbild
-    preview.style.cursor = 'pointer';
-    preview.onclick = () => window.open(data.public_url, '_blank', 'noopener');
-  } else {
-    preview.innerHTML = '<span class="logo-placeholder">Kein Logo</span>';
-    preview.classList.remove('has-logo');
-    removeBtn.style.display = 'none';
-    uploadBtn.textContent = 'Logo hochladen';
-    preview.style.cursor = 'default';
-    preview.onclick = null;
-  }
-}
-
-async function uploadLogo(file){
-  toast('Lade Logo hoch…', 'info');
-  try {
-    // Existierenden Logo-Eintrag holen (für Storage-Cleanup)
-    const { data: existing } = await sb.from('site_images')
-      .select('*').eq('key', LOGO_KEY).maybeSingle();
-
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-    const path = `${LOGO_KEY}/${Date.now()}-${safeName}`;
-
-    const { error:upErr } = await sb.storage.from(BUCKET).upload(path, file, {
-      cacheControl: '3600', upsert: false,
-      contentType: file.type || undefined,
-    });
-    if (upErr) throw upErr;
-
-    const { data:{ publicUrl } } = sb.storage.from(BUCKET).getPublicUrl(path);
-
-    // Alte Datei aus Storage entfernen
-    if (existing?.storage_path) {
-      await sb.storage.from(BUCKET).remove([existing.storage_path]);
-    }
-
-    // Upsert in DB
-    const { error:dbErr } = await sb.from('site_images').upsert({
-      key: LOGO_KEY,
-      label: 'Restaurant-Logo',
-      group_name: 'Logo',
-      sort_order: 0,
-      storage_path: path,
-      public_url: publicUrl,
-      alt_text: 'Rhodos Grill Logo',
-      updated_at: new Date().toISOString(),
-    }, { onConflict: 'key' });
-    if (dbErr) throw dbErr;
-
-    toast('Logo gespeichert');
-    loadLogoCard();
-    loadImages();
-  } catch (err) {
-    toast('Fehler: ' + (err.message || err), 'err', 5000);
-  }
-}
-
-async function removeLogo(){
-  if (!confirm('Logo wirklich entfernen?\n\nDie Website zeigt dann wieder den Schriftzug "Rhodos Grill".')) return;
-  try {
-    const { data: existing } = await sb.from('site_images')
-      .select('*').eq('key', LOGO_KEY).maybeSingle();
-    if (existing?.storage_path) {
-      await sb.storage.from(BUCKET).remove([existing.storage_path]);
-    }
-    const { error } = await sb.from('site_images').delete().eq('key', LOGO_KEY);
-    if (error) throw error;
-    toast('Logo entfernt');
-    loadLogoCard();
-    loadImages();
-  } catch (err) {
-    toast('Fehler: ' + (err.message || err), 'err', 5000);
-  }
-}
-
-$('#logo-upload-btn').addEventListener('click', () => {
-  triggerFilePick(uploadLogo);
-});
-$('#logo-remove-btn').addEventListener('click', removeLogo);
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   SEKTIONEN (site_sections)
-   ═══════════════════════════════════════════════════════════════════════════ */
-async function loadSections(){
-  const container = $('#sections-list');
-  container.className = 'loading';
-  container.textContent = 'Lade Sektionen…';
-  const { data, error } = await sb.from('site_sections')
-    .select('*').order('sort_order', { ascending:true });
-  if (error) { container.textContent = 'Fehler: ' + error.message; return; }
-  container.className = '';
-  container.innerHTML = '';
-
-  data.forEach(row => {
-    const el = document.createElement('div');
-    el.className = 'item';
-    el.innerHTML = `
-      <div class="item-header">
-        <div>
-          <div class="item-label">${esc(row.name || row.key)}</div>
-          <div class="item-key">${esc(row.key)}</div>
-        </div>
-        <label class="switch" title="Sichtbar?">
-          <input type="checkbox" ${row.is_visible ? 'checked' : ''}>
-          <span class="slider"></span>
-        </label>
-      </div>
-    `;
-    el.querySelector('input').addEventListener('change', async (e) => {
-      const visible = e.target.checked;
-      const { error } = await sb.from('site_sections')
-        .update({ is_visible:visible, updated_at:new Date().toISOString() })
-        .eq('id', row.id);
-      if (error) {
-        toast('Fehler: ' + error.message, 'err');
-        e.target.checked = !visible;
-      } else {
-        toast(visible ? 'Sektion eingeblendet' : 'Sektion ausgeblendet');
+      // Alte Datei aus Storage entfernen (bei Replace)
+      if (existingRow?.storage_path) {
+        await sb.storage.from(BUCKET).remove([existingRow.storage_path]);
       }
-    });
-    container.appendChild(el);
+
+      const labelText = slot.label_dynamic ? slot.label_dynamic(_contentCache) : slot.label;
+      const payload = {
+        key: slot.key,
+        label: labelText,
+        storage_path: path,
+        public_url: publicUrl,
+        alt_text: existingRow?.alt_text || '',
+        group_name: null,
+        updated_at: new Date().toISOString(),
+      };
+
+      const { error: dbErr } = await sb.from('site_images')
+        .upsert(payload, { onConflict: 'key' });
+      if (dbErr) throw dbErr;
+
+      toast(existingRow ? 'Bild ersetzt' : 'Bild hochgeladen');
+      loadImagesPanel();
+    } catch (err) {
+      toast('Fehler: ' + (err.message || err), 'err', 5000);
+    }
   });
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   SPEISEKARTE (menu_categories + menu_items)
+   SPEISEKARTE
    ═══════════════════════════════════════════════════════════════════════════ */
 async function loadMenu(){
   const container = $('#menu-list');
@@ -1289,50 +1302,43 @@ async function loadMenu(){
   catsRes.data.forEach(cat => {
     const items = itemsByCat[cat.id] || [];
     const card = document.createElement('div');
-    card.className = 'card';
+    card.className = 'menu-cat-card';
     card.innerHTML = `
-      <div class="card-header">
-        <div style="flex:1">
-          <input type="text" data-cat-name value="${esc(cat.name)}" style="font-weight:600;font-size:1rem">
-        </div>
-        <div class="actions">
-          <button class="btn sm" data-cat-save>Kategorie speichern</button>
-          <button class="btn sm danger" data-cat-del>Löschen</button>
-        </div>
-      </div>
-      <div class="row tight">
-        <div>
-          <label>Slug</label>
-          <input type="text" data-cat-slug value="${esc(cat.slug)}">
-        </div>
-        <div>
-          <label>Beschreibung</label>
-          <input type="text" data-cat-desc value="${esc(cat.description || '')}">
-        </div>
-        <div>
-          <label>Sichtbar</label>
-          <label class="switch" style="margin-top:.3rem">
+      <div class="menu-cat-head">
+        <input type="text" data-cat-name value="${esc(cat.name)}" placeholder="Kategorie-Name">
+        <div style="display:flex;gap:.4rem">
+          <label class="switch" title="Sichtbar?">
             <input type="checkbox" data-cat-visible ${cat.is_visible ? 'checked' : ''}>
             <span class="slider"></span>
           </label>
+          <button class="btn sm" data-cat-save>Speichern</button>
+          <button class="btn sm danger" data-cat-del>✕</button>
         </div>
       </div>
-
-      <h4 style="margin:1.25rem 0 .5rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text-dim)">Gerichte (${items.length})</h4>
-      <div class="menu-items-list" data-items></div>
-      <div style="margin-top:.75rem">
-        <button class="btn sm" data-add-item>+ Gericht hinzufügen</button>
+      <div class="menu-cat-body">
+        <div class="row tight" style="margin-bottom:1rem">
+          <div>
+            <label>Slug (URL)</label>
+            <input type="text" data-cat-slug value="${esc(cat.slug)}">
+          </div>
+          <div>
+            <label>Notiz unter Überschrift (optional)</label>
+            <input type="text" data-cat-note value="${esc(cat.note || '')}" placeholder="z. B. Klein/Mittel/Groß-Hinweis">
+          </div>
+        </div>
+        <h4 style="font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim);margin-bottom:.6rem">Gerichte (${items.length})</h4>
+        <div data-items></div>
+        <button class="btn sm" data-add-item style="margin-top:.5rem">+ Gericht hinzufügen</button>
       </div>
     `;
     const itemsEl = card.querySelector('[data-items]');
     items.forEach(it => itemsEl.appendChild(renderMenuItem(it)));
 
-    // Kategorie speichern
     card.querySelector('[data-cat-save]').addEventListener('click', async () => {
       const { error } = await sb.from('menu_categories').update({
         name: card.querySelector('[data-cat-name]').value,
         slug: card.querySelector('[data-cat-slug]').value,
-        description: card.querySelector('[data-cat-desc]').value,
+        note: card.querySelector('[data-cat-note]').value || null,
         is_visible: card.querySelector('[data-cat-visible]').checked,
         updated_at: new Date().toISOString(),
       }).eq('id', cat.id);
@@ -1340,15 +1346,13 @@ async function loadMenu(){
       else toast('Kategorie gespeichert');
     });
 
-    // Kategorie löschen
     card.querySelector('[data-cat-del]').addEventListener('click', async () => {
-      if (!confirm(`Kategorie "${cat.name}" mit ${items.length} Gerichten wirklich löschen?`)) return;
+      if (!confirm(`Kategorie „${cat.name}" mit ${items.length} Gericht(en) wirklich löschen?`)) return;
       const { error } = await sb.from('menu_categories').delete().eq('id', cat.id);
       if (error) toast('Fehler: ' + error.message, 'err');
       else { toast('Kategorie gelöscht'); loadMenu(); }
     });
 
-    // Gericht hinzufügen
     card.querySelector('[data-add-item]').addEventListener('click', async () => {
       const { data, error } = await sb.from('menu_items').insert({
         category_id: cat.id,
@@ -1367,30 +1371,26 @@ async function loadMenu(){
 
 function renderMenuItem(it){
   const row = document.createElement('div');
-  row.style.borderBottom = '1px solid var(--border)';
-  row.style.paddingBottom = '.75rem';
-  row.style.marginBottom = '.75rem';
-  const hasVariants = it.price_variants && Object.keys(it.price_variants).length > 0;
+  row.className = 'menu-item-card';
+  const hasVariants = it.price_variants && (Array.isArray(it.price_variants) ? it.price_variants.length : Object.keys(it.price_variants).length);
   row.innerHTML = `
     <div class="menu-item-row">
       <input type="text" data-name value="${esc(it.name)}" placeholder="Name">
-      <input type="number" step="0.01" data-price value="${it.price ?? ''}" placeholder="Preis" ${hasVariants ? 'disabled' : ''}>
-      <input type="text" data-allergens value="${esc(Array.isArray(it.allergen_codes) ? it.allergen_codes.join(', ') : (it.allergen_codes || ''))}" placeholder="Allergene z.B. 1, 2, A">
-      <div style="display:flex;gap:.25rem;justify-content:flex-end">
-        <button class="btn sm" data-save>💾</button>
+      <input type="number" step="0.01" data-price value="${it.price ?? ''}" placeholder="Preis €" ${hasVariants ? 'disabled' : ''}>
+      <input type="text" data-allergens value="${esc(Array.isArray(it.allergen_codes) ? it.allergen_codes.join(', ') : (it.allergen_codes || ''))}" placeholder="Allergene z. B. 1, A, G">
+      <div style="display:flex;gap:.25rem">
+        <button class="btn sm primary" data-save>Speichern</button>
         <button class="btn sm danger" data-del>✕</button>
       </div>
     </div>
-    <div style="margin-top:.4rem">
+    <div class="menu-item-extra">
       <input type="text" data-desc value="${esc(it.description || '')}" placeholder="Beschreibung (optional)">
     </div>
-    <div style="margin-top:.4rem">
-      <label style="display:flex;align-items:center;gap:.5rem;font-size:.75rem">
-        <input type="checkbox" data-variants-toggle ${hasVariants ? 'checked' : ''} style="width:auto">
-        Mehrere Preisvarianten (z.B. klein/groß)
-      </label>
-      <textarea data-variants style="margin-top:.3rem;min-height:50px;font-family:'SF Mono',monospace;font-size:.8rem;${hasVariants?'':'display:none'}" placeholder='{"klein": 11.90, "groß": 13.90}'>${esc(hasVariants ? JSON.stringify(it.price_variants, null, 2) : '')}</textarea>
-    </div>
+    <label class="variants-toggle">
+      <input type="checkbox" data-variants-toggle ${hasVariants ? 'checked' : ''}>
+      <span>Mehrere Preisvarianten (z. B. klein/groß)</span>
+    </label>
+    <textarea data-variants style="margin-top:.4rem;min-height:60px;font-family:'SF Mono',monospace;font-size:.78rem;${hasVariants?'':'display:none'}" placeholder='[{"label":"klein","price":11.90},{"label":"groß","price":13.90}]'>${esc(hasVariants ? JSON.stringify(it.price_variants, null, 2) : '')}</textarea>
   `;
   const toggle = row.querySelector('[data-variants-toggle]');
   const varTextarea = row.querySelector('[data-variants]');
@@ -1399,7 +1399,7 @@ function renderMenuItem(it){
     if (toggle.checked) {
       varTextarea.style.display = '';
       priceInput.disabled = true;
-      if (!varTextarea.value) varTextarea.value = '{\n  "klein": 0.00,\n  "groß": 0.00\n}';
+      if (!varTextarea.value) varTextarea.value = '[\n  {"label": "klein", "price": 0.00},\n  {"label": "groß", "price": 0.00}\n]';
     } else {
       varTextarea.style.display = 'none';
       priceInput.disabled = false;
@@ -1415,7 +1415,6 @@ function renderMenuItem(it){
       allergen_codes: (() => {
         const arr = row.querySelector('[data-allergens]').value
           .split(',').map(s => s.trim()).filter(Boolean);
-        // Im gleichen Format zurückschreiben wie geladen: Array (text[]) oder String (text)
         if (Array.isArray(it.allergen_codes) || it.allergen_codes == null) return arr;
         return arr.join(',');
       })(),
@@ -1465,7 +1464,7 @@ $('#cat-add-btn').addEventListener('click', async () => {
 });
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   ALLERGENE (allergens)
+   ALLERGENE
    ═══════════════════════════════════════════════════════════════════════════ */
 async function loadAllergens(){
   const container = $('#allergens-list');
@@ -1479,23 +1478,21 @@ async function loadAllergens(){
 
   data.forEach(row => {
     const el = document.createElement('div');
-    el.className = 'item';
+    el.className = 'alg-row';
     el.innerHTML = `
-      <div class="menu-item-row" style="grid-template-columns:70px 1fr 2fr 100px">
-        <input type="text" data-code value="${esc(row.code)}" maxlength="3">
-        <input type="text" data-name value="${esc(row.name)}" placeholder="Name">
-        <input type="text" data-desc value="${esc(row.description || '')}" placeholder="Beschreibung">
-        <div style="display:flex;gap:.25rem;justify-content:flex-end">
-          <button class="btn sm" data-save>💾</button>
-          <button class="btn sm danger" data-del>✕</button>
-        </div>
+      <input type="text" data-code value="${esc(row.code)}" maxlength="3">
+      <input type="text" data-name value="${esc(row.name)}" placeholder="Name">
+      <input type="text" data-desc value="${esc(row.description || '')}" placeholder="Beschreibung (optional)">
+      <div style="display:flex;gap:.25rem;justify-content:flex-end">
+        <button class="btn sm primary" data-save>Speichern</button>
+        <button class="btn sm danger" data-del>✕</button>
       </div>
     `;
     el.querySelector('[data-save]').addEventListener('click', async () => {
       const { error } = await sb.from('allergens').update({
         code: el.querySelector('[data-code]').value,
         name: el.querySelector('[data-name]').value,
-        description: el.querySelector('[data-desc]').value,
+        description: el.querySelector('[data-desc]').value || null,
         updated_at: new Date().toISOString(),
       }).eq('id', row.id);
       if (error) toast('Fehler: ' + error.message, 'err');
@@ -1527,10 +1524,161 @@ $('#alg-add-btn').addEventListener('click', async () => {
   }
 });
 
-/* ─────────────────────────────────────────────────
-   INIT
-   ───────────────────────────────────────────────── */
-// Config-Check
+/* ═══════════════════════════════════════════════════════════════════════════
+   SICHTBARKEIT (site_sections)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const SECTION_DESCRIPTIONS = {
+  hero:            'Großer Startbereich mit „Rhodos Grill"-Schriftzug',
+  info_bar:        'Schmaler Streifen direkt unter der Navigation („Kein Lieferservice…")',
+  speisekarte:     'Komplette Speisekarte mit allen Kategorien',
+  einblicke:       'Galerie mit den 5 Bildern',
+  ueber_uns:       'Vorstellungs-Block („Wer wir sind")',
+  team:            'Team-Karten der zwei Gründer',
+  geschichte:      'Zeitleiste mit den vier Stationen',
+  rezensionen:     'Rezensions-Wand (Famewall)',
+  oeffnungszeiten: 'Öffnungszeiten-Tabelle + Kein-Lieferservice-Hinweis',
+  kontakt:         'Adresse, Telefon, E-Mail, Karte',
+};
+
+async function loadVisibility(){
+  const container = $('#visibility-list');
+  container.className = 'loading';
+  container.textContent = 'Lade Sichtbarkeit…';
+  const { data, error } = await sb.from('site_sections')
+    .select('*').order('sort_order', { ascending:true });
+  if (error) { container.textContent = 'Fehler: ' + error.message; return; }
+  container.className = '';
+  container.innerHTML = '';
+
+  data.forEach(row => {
+    const el = document.createElement('div');
+    el.className = 'section-visibility-row';
+    el.innerHTML = `
+      <div class="info">
+        <div class="info-name">${esc(row.name || row.key)}</div>
+        <div class="info-help">${SECTION_DESCRIPTIONS[row.key] || 'Bereich der Website'}</div>
+      </div>
+      <span style="font-size:.8rem;color:${row.is_visible ? 'var(--ok)' : 'var(--text-mute)'}" data-status>
+        ${row.is_visible ? 'Sichtbar' : 'Ausgeblendet'}
+      </span>
+      <label class="switch">
+        <input type="checkbox" ${row.is_visible ? 'checked' : ''}>
+        <span class="slider"></span>
+      </label>
+    `;
+    const cb = el.querySelector('input[type=checkbox]');
+    const status = el.querySelector('[data-status]');
+    cb.addEventListener('change', async () => {
+      const visible = cb.checked;
+      const { error } = await sb.from('site_sections')
+        .update({ is_visible: visible, updated_at: new Date().toISOString() })
+        .eq('id', row.id);
+      if (error) {
+        toast('Fehler: ' + error.message, 'err');
+        cb.checked = !visible;
+      } else {
+        status.textContent = visible ? 'Sichtbar' : 'Ausgeblendet';
+        status.style.color = visible ? 'var(--ok)' : 'var(--text-mute)';
+        toast(visible ? `„${row.name}" eingeblendet` : `„${row.name}" ausgeblendet`);
+      }
+    });
+    container.appendChild(el);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DESIGN (site_settings)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const DESIGN_LABELS = {
+  color_bg:          { label:'Hintergrund (Body)',         help:'Haupt-Hintergrundfarbe der gesamten Seite' },
+  color_surface:     { label:'Karten/Sektionen',           help:'Hintergrund der „dunklen" Sektionen (Hero, Galerie …)' },
+  color_surface_2:   { label:'Heller Surface-Ton',         help:'Hintergrund der hellen Sektionen (Speisekarte …)' },
+  color_accent:      { label:'Akzentfarbe (Olivgrün)',     help:'Wird für Buttons, Links, Akzente verwendet' },
+  color_accent_dim:  { label:'Akzent (gedimmt)',           help:'Hellere Variante für Hover-Zustände' },
+  color_white:       { label:'Schriftfarbe auf Akzent',    help:'Meist Weiß – für Text auf farbigen Flächen' },
+  font_heading:      { label:'Schrift Überschriften',      help:'z. B. „Cormorant Garamond", „Playfair Display"' },
+  font_body:         { label:'Schrift Fließtext',          help:'z. B. „Work Sans", „Inter", „Lato"' },
+};
+
+async function loadDesign(){
+  const container = $('#design-list');
+  container.className = 'loading';
+  container.textContent = 'Lade Einstellungen…';
+  const { data, error } = await sb.from('site_settings')
+    .select('*').order('group_name', { ascending:true }).order('sort_order', { ascending:true });
+  if (error) { container.textContent = 'Fehler: ' + error.message; return; }
+  container.className = '';
+  container.innerHTML = '';
+
+  // Gruppieren
+  const groups = {};
+  data.forEach(row => { (groups[row.group_name || 'Allgemein'] ||= []).push(row); });
+
+  Object.entries(groups).forEach(([gn, rows]) => {
+    const card = document.createElement('div');
+    card.className = 'section-card';
+    const niceName = gn === 'colors' ? '🎨 Farben'
+                    : gn === 'typography' ? '🔤 Typografie'
+                    : `📐 ${gn}`;
+    card.innerHTML = `
+      <div class="section-card-head">
+        <div class="titlebar">
+          <h3>${niceName}</h3>
+        </div>
+      </div>
+      <div class="section-card-body">
+        <div class="design-grid"></div>
+      </div>
+    `;
+    const grid = card.querySelector('.design-grid');
+
+    rows.forEach(row => {
+      const meta = DESIGN_LABELS[row.key] || { label: row.label || row.key, help: '' };
+      const isColor = row.setting_type === 'color' || /^#[0-9a-f]{3,8}$/i.test(row.value || '');
+      const item = document.createElement('div');
+      item.className = 'design-card';
+      item.innerHTML = `
+        <div class="label-row">
+          <div class="label">${meta.label}</div>
+          <button class="btn sm primary" data-save>Speichern</button>
+        </div>
+        ${ meta.help ? `<div class="help">${meta.help}</div>` : '' }
+        ${ isColor
+            ? `<div class="design-color-row">
+                 <input type="color" data-value value="${esc(row.value || '#000000')}">
+                 <input type="text" data-text value="${esc(row.value || '')}" style="flex:1">
+               </div>`
+            : `<input type="text" data-value value="${esc(row.value || '')}">`
+        }
+      `;
+      if (isColor) {
+        const col = item.querySelector('input[type=color]');
+        const txt = item.querySelector('[data-text]');
+        col.addEventListener('input', () => txt.value = col.value);
+        txt.addEventListener('input', () => {
+          if (/^#[0-9a-f]{6}$/i.test(txt.value)) col.value = txt.value;
+        });
+      }
+      item.querySelector('[data-save]').addEventListener('click', async () => {
+        const newVal = isColor
+          ? item.querySelector('[data-text]').value
+          : item.querySelector('[data-value]').value;
+        const btn = item.querySelector('[data-save]');
+        btn.disabled = true; btn.textContent = '…';
+        const { error } = await sb.from('site_settings')
+          .update({ value: newVal, updated_at: new Date().toISOString() })
+          .eq('id', row.id);
+        btn.disabled = false; btn.textContent = 'Speichern';
+        if (error) toast('Fehler: ' + error.message, 'err');
+        else { row.value = newVal; toast('Gespeichert'); }
+      });
+      grid.appendChild(item);
+    });
+    container.appendChild(card);
+  });
+}
+
+/* ═══════════════ INIT ═══════════════ */
 if (window.SUPABASE_URL === 'HIER_PROJECT_URL_EINFUEGEN' ||
     window.SUPABASE_ANON_KEY === 'HIER_ANON_KEY_EINFUEGEN') {
   document.body.insertAdjacentHTML('afterbegin',
@@ -1539,7 +1687,6 @@ if (window.SUPABASE_URL === 'HIER_PROJECT_URL_EINFUEGEN' ||
 
 checkSession();
 
-// Auto-Relogin wenn Session abläuft
 sb.auth.onAuthStateChange((event, session) => {
   if (event === 'SIGNED_OUT' || !session) {
     show('login-view');
